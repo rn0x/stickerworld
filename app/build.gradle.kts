@@ -51,8 +51,8 @@ android {
 
     defaultConfig {
         applicationId = appId
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.1.1"
         // The store listing id stays the release one in every build type.
         buildConfigField("String", "STORE_APP_ID", "\"$appId\"")
         // Live AdMob app id; debug overrides it with Google's test id.

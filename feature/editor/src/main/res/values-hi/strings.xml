@@ -111,4 +111,20 @@
     <string name="font_poppins">Poppins</string>
     <string name="font_bebas">Bebas</string>
     <string name="font_lobster">Lobster</string>
+    <string name="editor_subtitle_static">स्थिर स्टिकर · 512 × 512</string>
+    <string name="editor_subtitle_animated">एनिमेटेड स्टिकर · 512 × 512</string>
+    <string name="editor_tool_frame">फ़्रेम</string>
+    <string name="editor_tool_text">टेक्स्ट</string>
+    <string name="editor_tool_trim">ट्रिम</string>
+    <string name="editor_tool_emoji">इमोजी</string>
+    <string name="editor_frame_title">फ़्रेम और ज़ूम</string>
+    <string name="editor_zoom_label">ज़ूम</string>
+    <string name="editor_zoom_value">%1$.2f×</string>
+    <string name="editor_reset_frame">फ़्रेम रीसेट करें</string>
+    <string name="editor_emoji_title">स्टिकर इमोजी</string>
+    <string name="editor_emoji_hint">व्हाट्सऐप में स्टिकर के बगल में दिखता है।</string>
+    <string name="editor_text_layers_count">%1$d / %2$d परतें</string>
+    <string name="editor_text_no_layers_hint">स्टिकर पर लिखने के लिए टेक्स्ट परत जोड़ें।</string>
+    <string name="editor_text_px_value">%1$d px</string>
+    <string name="editor_text_rotation_value">%1$d°</string>
 </resources>

@@ -111,4 +111,20 @@
     <string name="font_poppins">Poppins</string>
     <string name="font_bebas">Bebas</string>
     <string name="font_lobster">Lobster</string>
+    <string name="editor_subtitle_static">Static sticker · 512 × 512</string>
+    <string name="editor_subtitle_animated">Animated sticker · 512 × 512</string>
+    <string name="editor_tool_frame">Frame</string>
+    <string name="editor_tool_text">Text</string>
+    <string name="editor_tool_trim">Trim</string>
+    <string name="editor_tool_emoji">Emoji</string>
+    <string name="editor_frame_title">Frame &amp; zoom</string>
+    <string name="editor_zoom_label">Zoom</string>
+    <string name="editor_zoom_value">%1$.2f×</string>
+    <string name="editor_reset_frame">Reset frame</string>
+    <string name="editor_emoji_title">Sticker emoji</string>
+    <string name="editor_emoji_hint">Shown next to the sticker in WhatsApp.</string>
+    <string name="editor_text_layers_count">%1$d of %2$d layers</string>
+    <string name="editor_text_no_layers_hint">Add a text layer to write on the sticker.</string>
+    <string name="editor_text_px_value">%1$d px</string>
+    <string name="editor_text_rotation_value">%1$d°</string>
 </resources>

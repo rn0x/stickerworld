@@ -111,4 +111,20 @@
     <string name="font_poppins">Poppins</string>
     <string name="font_bebas">Bebas</string>
     <string name="font_lobster">Lobster</string>
+    <string name="editor_subtitle_static">Sticker fixe · 512 × 512</string>
+    <string name="editor_subtitle_animated">Sticker animé · 512 × 512</string>
+    <string name="editor_tool_frame">Cadre</string>
+    <string name="editor_tool_text">Texte</string>
+    <string name="editor_tool_trim">Rogner</string>
+    <string name="editor_tool_emoji">Émoji</string>
+    <string name="editor_frame_title">Cadre et zoom</string>
+    <string name="editor_zoom_label">Zoom</string>
+    <string name="editor_zoom_value">%1$.2f×</string>
+    <string name="editor_reset_frame">Réinitialiser le cadre</string>
+    <string name="editor_emoji_title">Émoji du sticker</string>
+    <string name="editor_emoji_hint">Affiché à côté du sticker dans WhatsApp.</string>
+    <string name="editor_text_layers_count">%1$d sur %2$d calques</string>
+    <string name="editor_text_no_layers_hint">Ajoutez un calque de texte pour écrire sur le sticker.</string>
+    <string name="editor_text_px_value">%1$d px</string>
+    <string name="editor_text_rotation_value">%1$d°</string>
 </resources>

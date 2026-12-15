@@ -111,4 +111,20 @@
     <string name="font_poppins">Poppins</string>
     <string name="font_bebas">Bebas</string>
     <string name="font_lobster">Lobster</string>
+    <string name="editor_subtitle_static">جامد اسٹیکر · 512 × 512</string>
+    <string name="editor_subtitle_animated">متحرک اسٹیکر · 512 × 512</string>
+    <string name="editor_tool_frame">فریم</string>
+    <string name="editor_tool_text">متن</string>
+    <string name="editor_tool_trim">تراش</string>
+    <string name="editor_tool_emoji">ایموجی</string>
+    <string name="editor_frame_title">فریم اور زوم</string>
+    <string name="editor_zoom_label">زوم</string>
+    <string name="editor_zoom_value">%1$.2f×</string>
+    <string name="editor_reset_frame">فریم دوبارہ ترتیب دیں</string>
+    <string name="editor_emoji_title">اسٹیکر ایموجی</string>
+    <string name="editor_emoji_hint">واٹس ایپ میں اسٹیکر کے ساتھ دکھایا جاتا ہے۔</string>
+    <string name="editor_text_layers_count">%1$d / %2$d پرتیں</string>
+    <string name="editor_text_no_layers_hint">اسٹیکر پر لکھنے کے لیے ٹیکسٹ پرت شامل کریں۔</string>
+    <string name="editor_text_px_value">%1$d px</string>
+    <string name="editor_text_rotation_value">%1$d°</string>
 </resources>

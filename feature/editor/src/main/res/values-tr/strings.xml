@@ -111,4 +111,20 @@
     <string name="font_poppins">Poppins</string>
     <string name="font_bebas">Bebas</string>
     <string name="font_lobster">Lobster</string>
+    <string name="editor_subtitle_static">Sabit çıkartma · 512 × 512</string>
+    <string name="editor_subtitle_animated">Hareketli çıkartma · 512 × 512</string>
+    <string name="editor_tool_frame">Çerçeve</string>
+    <string name="editor_tool_text">Metin</string>
+    <string name="editor_tool_trim">Kırp</string>
+    <string name="editor_tool_emoji">Emoji</string>
+    <string name="editor_frame_title">Çerçeve ve yakınlaştırma</string>
+    <string name="editor_zoom_label">Yakınlaştırma</string>
+    <string name="editor_zoom_value">%1$.2f×</string>
+    <string name="editor_reset_frame">Çerçeveyi sıfırla</string>
+    <string name="editor_emoji_title">Çıkartma emojisi</string>
+    <string name="editor_emoji_hint">WhatsApp\'ta çıkartmanın yanında gösterilir.</string>
+    <string name="editor_text_layers_count">%1$d / %2$d katman</string>
+    <string name="editor_text_no_layers_hint">Çıkartmaya yazmak için bir metin katmanı ekleyin.</string>
+    <string name="editor_text_px_value">%1$d px</string>
+    <string name="editor_text_rotation_value">%1$d°</string>
 </resources>

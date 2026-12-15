@@ -111,4 +111,20 @@
     <string name="font_poppins">Poppins</string>
     <string name="font_bebas">Bebas</string>
     <string name="font_lobster">Lobster</string>
+    <string name="editor_subtitle_static">Stiker statis · 512 × 512</string>
+    <string name="editor_subtitle_animated">Stiker animasi · 512 × 512</string>
+    <string name="editor_tool_frame">Bingkai</string>
+    <string name="editor_tool_text">Teks</string>
+    <string name="editor_tool_trim">Potong</string>
+    <string name="editor_tool_emoji">Emoji</string>
+    <string name="editor_frame_title">Bingkai &amp; zoom</string>
+    <string name="editor_zoom_label">Zoom</string>
+    <string name="editor_zoom_value">%1$.2f×</string>
+    <string name="editor_reset_frame">Atur ulang bingkai</string>
+    <string name="editor_emoji_title">Emoji stiker</string>
+    <string name="editor_emoji_hint">Ditampilkan di samping stiker di WhatsApp.</string>
+    <string name="editor_text_layers_count">%1$d dari %2$d lapisan</string>
+    <string name="editor_text_no_layers_hint">Tambahkan lapisan teks untuk menulis pada stiker.</string>
+    <string name="editor_text_px_value">%1$d px</string>
+    <string name="editor_text_rotation_value">%1$d°</string>
 </resources>

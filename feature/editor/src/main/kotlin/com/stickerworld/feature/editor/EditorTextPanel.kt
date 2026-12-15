@@ -1,6 +1,7 @@
 package com.stickerworld.feature.editor
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -8,6 +9,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,16 +23,21 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.BorderOuter
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.outlined.Rectangle
 import androidx.compose.material.icons.outlined.TextFields
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Slider
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,10 +47,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.stickerworld.core.model.StickerFont
 import com.stickerworld.core.model.TextDirection
 import com.stickerworld.core.model.TextLayer
+import kotlin.math.roundToInt
 import com.stickerworld.core.fonts.R as FontsR
 
 private val textPalette =
@@ -60,6 +69,8 @@ private val textPalette =
         0xFFEC4899.toInt(),
     )
 
+private const val DEFAULT_STROKE_WIDTH = 5f
+
 @Composable
 fun TextLayersBar(
     layers: List<TextLayer>,
@@ -75,50 +86,53 @@ fun TextLayersBar(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                imageVector = Icons.Outlined.TextFields,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(Modifier.width(6.dp))
-            Text(
-                text = stringResource(R.string.editor_text_layers),
-                style = MaterialTheme.typography.titleSmall,
+            PanelHeader(
+                icon = Icons.Outlined.TextFields,
+                title = stringResource(R.string.editor_text_layers),
+                subtitle =
+                    stringResource(
+                        R.string.editor_text_layers_count,
+                        layers.size,
+                        TextLayer.MAX_LAYERS,
+                    ),
                 modifier = Modifier.weight(1f),
             )
-            TextButton(
+            Spacer(Modifier.width(8.dp))
+            FilledTonalButton(
                 onClick = {
-                    if (layers.size >= TextLayer.MAX_LAYERS) return@TextButton
+                    if (layers.size >= TextLayer.MAX_LAYERS) return@FilledTonalButton
                     val id = "text-${System.nanoTime()}"
                     onAdd(TextLayer(id = id, text = defaultText, font = defaultFont))
                     onSelect(id)
                 },
                 enabled = layers.size < TextLayer.MAX_LAYERS,
+                shape = RoundedCornerShape(13.dp),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
             ) {
-                Icon(imageVector = Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(
+                    imageVector = Icons.Outlined.Add,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
                 Spacer(Modifier.width(4.dp))
-                Text(stringResource(R.string.editor_add_text))
+                Text(
+                    text = stringResource(R.string.editor_add_text),
+                    style = MaterialTheme.typography.labelMedium,
+                    maxLines = 1,
+                )
             }
         }
         if (layers.isNotEmpty()) {
+            Spacer(Modifier.height(10.dp))
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 layers.forEach { layer ->
-                    FilterChip(
+                    LayerChip(
+                        layer = layer,
                         selected = layer.id == selectedLayerId,
                         onClick = { onSelect(layer.id) },
-                        label = {
-                            val preview = layer.text.replace('\n', ' ').trim()
-                            Text(
-                                text =
-                                    preview.ifEmpty { stringResource(R.string.editor_text_empty) }
-                                        .take(18),
-                                maxLines = 1,
-                            )
-                        },
                     )
                 }
             }
@@ -126,7 +140,92 @@ fun TextLayersBar(
     }
 }
 
-@Suppress("LongMethod", "CyclomaticComplexMethod") // One editor card for every text property.
+@Composable
+private fun LayerChip(
+    layer: TextLayer,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    val shape = RoundedCornerShape(13.dp)
+    Surface(
+        onClick = onClick,
+        shape = shape,
+        color =
+            if (selected) {
+                MaterialTheme.colorScheme.primaryContainer
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerHigh
+            },
+        border =
+            BorderStroke(
+                1.dp,
+                if (selected) {
+                    MaterialTheme.colorScheme.primary.copy(alpha = 0.6f)
+                } else {
+                    MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
+                },
+            ),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 11.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier =
+                    Modifier
+                        .size(8.dp)
+                        .clip(CircleShape)
+                        .background(Color(layer.color))
+                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
+            )
+            Spacer(Modifier.width(6.dp))
+            val preview = layer.text.replace('\n', ' ').trim()
+            Text(
+                text =
+                    preview.ifEmpty { stringResource(R.string.editor_text_empty) }
+                        .take(18),
+                style = MaterialTheme.typography.labelMedium,
+                color =
+                    if (selected) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    },
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
+fun TextEmptyHint(modifier: Modifier = Modifier) {
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.7f),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.TextFields,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = stringResource(R.string.editor_text_no_layers_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Suppress("LongMethod", "CyclomaticComplexMethod") // One card for every text property.
 @Composable
 fun TextLayerEditor(
     layer: TextLayer,
@@ -136,15 +235,11 @@ fun TextLayerEditor(
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = RoundedCornerShape(22.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
-            Text(
-                text = stringResource(R.string.editor_text_content),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            SectionLabel(stringResource(R.string.editor_text_content))
             Spacer(Modifier.height(6.dp))
             OutlinedTextField(
                 value = layer.text,
@@ -154,107 +249,68 @@ fun TextLayerEditor(
                 modifier = Modifier.fillMaxWidth(),
                 placeholder = { Text(stringResource(R.string.editor_text_placeholder)) },
                 maxLines = 4,
+                shape = RoundedCornerShape(14.dp),
+                colors =
+                    OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
+                    ),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
             )
-            Spacer(Modifier.height(10.dp))
 
-            Text(
-                text = stringResource(R.string.editor_text_font),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(4.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                StickerFont.entries.forEach { font ->
-                    FilterChip(
-                        selected = layer.font == font,
-                        onClick = { onUpdate(layer.copy(font = font)) },
-                        label = { Text(stringResource(font.labelRes()), fontFamily = font.composeFamily()) },
-                    )
-                }
-            }
-            Spacer(Modifier.height(10.dp))
-
-            Text(
-                text = stringResource(R.string.editor_text_direction),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(4.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                TextDirection.entries.forEach { direction ->
-                    FilterChip(
-                        selected = layer.direction == direction,
-                        onClick = { onUpdate(layer.copy(direction = direction)) },
-                        label = { Text(stringResource(direction.labelRes())) },
-                    )
-                }
-            }
-            Spacer(Modifier.height(10.dp))
-
-            Text(
-                text = stringResource(R.string.editor_text_color),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Spacer(Modifier.height(12.dp))
+            SectionLabel(stringResource(R.string.editor_text_font))
             Spacer(Modifier.height(6.dp))
+            FontPicker(
+                selected = layer.font,
+                onSelect = { onUpdate(layer.copy(font = it)) },
+            )
+
+            Spacer(Modifier.height(12.dp))
+            SectionLabel(stringResource(R.string.editor_text_direction))
+            Spacer(Modifier.height(6.dp))
+            DirectionPicker(
+                selected = layer.direction,
+                onSelect = { onUpdate(layer.copy(direction = it)) },
+            )
+
+            Spacer(Modifier.height(12.dp))
+            SectionLabel(stringResource(R.string.editor_text_color))
+            Spacer(Modifier.height(8.dp))
+            ColorSwatchPalette(
+                selectedColor = layer.color,
+                onSelect = { color ->
+                    onUpdate(
+                        layer.copy(
+                            color = color,
+                            strokeColor = contrastColor(color),
+                            backgroundColor = contrastBackground(color),
+                        ),
+                    )
+                },
+            )
+
+            Spacer(Modifier.height(12.dp))
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                textPalette.forEach { color ->
-                    val selected = layer.color == color
-                    Box(
-                        modifier =
-                            Modifier
-                                .size(30.dp)
-                                .clip(CircleShape)
-                                .background(Color(color))
-                                .border(
-                                    width = if (selected) 3.dp else 1.dp,
-                                    color =
-                                        if (selected) {
-                                            MaterialTheme.colorScheme.primary
-                                        } else {
-                                            MaterialTheme.colorScheme.outlineVariant
-                                        },
-                                    shape = CircleShape,
-                                )
-                                .clickable {
-                                    onUpdate(
-                                        layer.copy(
-                                            color = color,
-                                            strokeColor = contrastColor(color),
-                                            backgroundColor = contrastBackground(color),
-                                        ),
-                                    )
-                                },
-                    )
-                }
-            }
-            Spacer(Modifier.height(8.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                FilterChip(
+                StyleTogglePill(
                     selected = layer.strokeWidth > 0f,
                     onClick = {
                         val next = if (layer.strokeWidth > 0f) 0f else DEFAULT_STROKE_WIDTH
                         onUpdate(layer.copy(strokeWidth = next, strokeColor = contrastColor(layer.color)))
                     },
-                    label = { Text(stringResource(R.string.editor_text_stroke)) },
+                    icon = Icons.Outlined.BorderOuter,
+                    label = stringResource(R.string.editor_text_stroke),
                 )
-                FilterChip(
+                StyleTogglePill(
                     selected = layer.shadow,
                     onClick = { onUpdate(layer.copy(shadow = !layer.shadow)) },
-                    label = { Text(stringResource(R.string.editor_text_shadow)) },
+                    icon = Icons.Outlined.Layers,
+                    label = stringResource(R.string.editor_text_shadow),
                 )
-                FilterChip(
+                StyleTogglePill(
                     selected = layer.background,
                     onClick = {
                         onUpdate(
@@ -264,70 +320,181 @@ fun TextLayerEditor(
                             ),
                         )
                     },
-                    label = { Text(stringResource(R.string.editor_text_background)) },
+                    icon = Icons.Outlined.Rectangle,
+                    label = stringResource(R.string.editor_text_background),
                 )
             }
 
             if (layer.strokeWidth > 0f) {
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = stringResource(R.string.editor_text_stroke_width),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Slider(
+                Spacer(Modifier.height(6.dp))
+                LabeledSlider(
+                    label = stringResource(R.string.editor_text_stroke_width),
+                    valueText =
+                        stringResource(
+                            R.string.editor_text_px_value,
+                            layer.strokeWidth.roundToInt(),
+                        ),
                     value = layer.strokeWidth,
                     onValueChange = { onUpdate(layer.copy(strokeWidth = it.coerceIn(1f, 16f))) },
                     valueRange = 1f..16f,
                 )
             }
 
-            Text(
-                text = stringResource(R.string.editor_text_size),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Slider(
-                value = layer.size.coerceIn(TextLayer.MIN_SIZE, 120f),
-                onValueChange = { onUpdate(layer.copy(size = it)) },
-                valueRange = TextLayer.MIN_SIZE..120f,
+            LabeledSlider(
+                label = stringResource(R.string.editor_text_size),
+                valueText = stringResource(R.string.editor_text_px_value, layer.size.roundToInt()),
+                value = layer.size,
+                onValueChange = { onUpdate(layer.copy(size = it.coerceIn(TextLayer.MIN_SIZE, TextLayer.MAX_SIZE))) },
+                valueRange = TextLayer.MIN_SIZE..TextLayer.MAX_SIZE,
             )
 
-            Text(
-                text = stringResource(R.string.editor_text_rotation),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Slider(
-                value = layer.rotation.coerceIn(-45f, 45f),
-                onValueChange = { onUpdate(layer.copy(rotation = it)) },
-                valueRange = -45f..45f,
+            LabeledSlider(
+                label = stringResource(R.string.editor_text_rotation),
+                valueText = stringResource(R.string.editor_text_rotation_value, layer.rotation.roundToInt()),
+                value = layer.rotation,
+                onValueChange = { onUpdate(layer.copy(rotation = CanvasGestures.normalizeRotation(it))) },
+                valueRange = -180f..180f,
             )
 
+            Spacer(Modifier.height(2.dp))
             Text(
                 text = stringResource(R.string.editor_text_hint),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Spacer(Modifier.height(4.dp))
-            TextButton(onClick = onDelete) {
+            Spacer(Modifier.height(10.dp))
+            OutlinedButton(
+                onClick = onDelete,
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.45f)),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
                 Icon(
                     imageVector = Icons.Outlined.Delete,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
-                    tint = MaterialTheme.colorScheme.error,
                 )
-                Spacer(Modifier.width(4.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.editor_text_remove))
+            }
+        }
+    }
+}
+
+@Composable
+private fun SectionLabel(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
+@Composable
+private fun FontPicker(
+    selected: StickerFont,
+    onSelect: (StickerFont) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        StickerFont.entries.forEach { font ->
+            val isSelected = font == selected
+            Surface(
+                onClick = { onSelect(font) },
+                shape = RoundedCornerShape(14.dp),
+                color =
+                    if (isSelected) {
+                        MaterialTheme.colorScheme.primaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerHighest
+                    },
+                border =
+                    BorderStroke(
+                        if (isSelected) 1.5.dp else 1.dp,
+                        if (isSelected) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
+                        },
+                    ),
+            ) {
                 Text(
-                    text = stringResource(R.string.editor_text_remove),
-                    color = MaterialTheme.colorScheme.error,
+                    text = stringResource(font.labelRes()),
+                    fontFamily = font.composeFamily(),
+                    style = MaterialTheme.typography.titleSmall,
+                    color =
+                        if (isSelected) {
+                            MaterialTheme.colorScheme.onPrimaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        },
+                    modifier = Modifier.padding(horizontal = 15.dp, vertical = 10.dp),
                 )
             }
         }
     }
 }
 
-private const val DEFAULT_STROKE_WIDTH = 5f
+@Composable
+private fun DirectionPicker(
+    selected: TextDirection,
+    onSelect: (TextDirection) -> Unit,
+) {
+    val labels =
+        TextDirection.entries.associateWith { direction ->
+            stringResource(direction.labelRes())
+        }
+    PillSegmentedControl(
+        options = TextDirection.entries.map { it to labels.getValue(it) },
+        selected = selected,
+        onSelect = onSelect,
+    )
+}
+
+@Composable
+private fun ColorSwatchPalette(
+    selectedColor: Int,
+    onSelect: (Int) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        textPalette.forEach { color ->
+            val isSelected = selectedColor == color
+            Box(
+                modifier =
+                    Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .background(Color(color))
+                        .border(
+                            width = if (isSelected) 3.dp else 1.dp,
+                            color =
+                                if (isSelected) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.outlineVariant
+                                },
+                            shape = CircleShape,
+                        ).clickable { onSelect(color) },
+                contentAlignment = Alignment.Center,
+            ) {
+                if (isSelected) {
+                    Icon(
+                        imageVector = Icons.Outlined.Check,
+                        contentDescription = null,
+                        tint = Color(contrastColor(color)),
+                        modifier = Modifier.size(17.dp),
+                    )
+                }
+            }
+        }
+    }
+}
 
 @StringRes
 private fun StickerFont.labelRes(): Int =

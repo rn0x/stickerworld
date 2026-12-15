@@ -15,10 +15,8 @@ import com.stickerworld.core.model.TextDirection
 import com.stickerworld.core.model.TextLayer
 import com.stickerworld.core.stickerspec.WhatsAppStickerSpec
 import kotlin.math.ceil
-import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min
-import kotlin.math.sin
 
 /**
  * Single source of truth for turning a decoded source frame plus the editor's
@@ -34,6 +32,7 @@ object StickerCompositor {
     private const val BACKGROUND_CORNER = 18f
     private const val MIN_USER_SCALE = 0.5f
     private const val MAX_USER_SCALE = 8f
+    private const val BOUNDS_BREATHING = 2f
     private const val SHADOW_COLOR = 0x99000000.toInt()
 
     fun render(
@@ -49,19 +48,41 @@ object StickerCompositor {
         boundsOut: MutableMap<String, RectF>? = null,
     ): Bitmap {
         val prepared = if (resources != null && layers.isNotEmpty()) prepare(resources, layers) else emptyList()
-        return renderPrepared(source, transform, prepared, boundsOut)
+        return renderPrepared(source, transform, prepared, layers, boundsOut)
     }
+
+    /**
+     * Draws a full 512x512 sticker into [canvas], which must already be scaled
+     * so that one unit equals one sticker pixel. The editor uses this for a
+     * live, allocation-free preview that reuses [layouts]; the encoder uses
+     * [render] with the same drawing code.
+     */
+    fun draw(
+        canvas: Canvas,
+        source: Bitmap,
+        transform: StickerTransform,
+        layouts: TextLayouts?,
+        layers: List<TextLayer>,
+        boundsOut: MutableMap<String, RectF>? = null,
+    ) {
+        drawMedia(canvas, source, transform)
+        if (layouts != null && layers.isNotEmpty()) {
+            layouts.draw(canvas, layers, boundsOut)
+        } else {
+            boundsOut?.clear()
+        }
+    }
+
+    /** Layout cache for text layers; rebuild when any layer style changes. */
+    fun prepareTextLayouts(
+        resources: Resources,
+        layers: List<TextLayer>,
+    ): TextLayouts = TextLayouts(prepare(resources, layers))
 
     fun measureLayers(
         resources: Resources,
         layers: List<TextLayer>,
-    ): Map<String, RectF> {
-        val bounds = LinkedHashMap<String, RectF>()
-        val prepared = prepare(resources, layers)
-        val canvas = Canvas(Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888))
-        drawTextLayers(canvas, prepared, bounds)
-        return bounds
-    }
+    ): Map<String, RectF> = TextLayouts(prepare(resources, layers)).bounds(layers)
 
     internal fun prepare(
         resources: Resources,
@@ -105,13 +126,20 @@ object StickerCompositor {
                 } else {
                     null
                 }
+            val contentWidth = maxLineWidth(fillLayout).coerceAtLeast(1f)
+            val contentHeight = fillLayout.height.toFloat().coerceAtLeast(1f)
+            val strokeExtra = if (layer.strokeWidth > 0f) layer.strokeWidth / 2f else 0f
+            val backgroundX = if (layer.background) TEXT_HORIZONTAL_PADDING else 0f
+            val backgroundY = if (layer.background) TEXT_VERTICAL_PADDING else 0f
             PreparedTextLayer(
-                layer = layer,
+                layerId = layer.id,
                 fillLayout = fillLayout,
                 strokeLayout = strokeLayout,
-                contentWidth = maxLineWidth(fillLayout).coerceAtLeast(1f),
-                contentHeight = fillLayout.height.toFloat().coerceAtLeast(1f),
+                contentWidth = contentWidth,
+                contentHeight = contentHeight,
                 layoutWidth = layoutWidth,
+                boundsHalfWidth = contentWidth / 2f + max(strokeExtra, backgroundX) + BOUNDS_BREATHING,
+                boundsHalfHeight = contentHeight / 2f + max(strokeExtra, backgroundY) + BOUNDS_BREATHING,
             )
         }
 
@@ -119,14 +147,15 @@ object StickerCompositor {
         source: Bitmap,
         transform: StickerTransform,
         prepared: List<PreparedTextLayer>,
+        layers: List<TextLayer>,
         boundsOut: MutableMap<String, RectF>? = null,
     ): Bitmap {
         val size = WhatsAppStickerSpec.SIZE
         val output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(output)
         drawMedia(canvas, source, transform)
-        if (prepared.isNotEmpty()) {
-            drawTextLayers(canvas, prepared, boundsOut)
+        if (prepared.isNotEmpty() && layers.isNotEmpty()) {
+            drawTextLayers(canvas, prepared, layers, boundsOut)
         } else {
             boundsOut?.clear()
         }
@@ -165,10 +194,12 @@ object StickerCompositor {
     private fun drawTextLayers(
         canvas: Canvas,
         prepared: List<PreparedTextLayer>,
+        layers: List<TextLayer>,
         boundsOut: MutableMap<String, RectF>?,
     ) {
+        val liveById = layers.associateBy { it.id }
         for (item in prepared) {
-            val layer = item.layer
+            val layer = liveById[item.layerId] ?: continue
             val centerX = layer.centerX * CANVAS_SIZE
             val centerY = layer.centerY * CANVAS_SIZE
             val boxLeft = centerX - item.contentWidth / 2f
@@ -176,10 +207,7 @@ object StickerCompositor {
             val boxRight = centerX + item.contentWidth / 2f
             val boxBottom = centerY + item.contentHeight / 2f
 
-            boundsOut?.put(
-                layer.id,
-                rotatedBounds(boxLeft, boxTop, boxRight, boxBottom, centerX, centerY, layer.rotation),
-            )
+            boundsOut?.put(layer.id, item.localBounds(layer))
 
             canvas.save()
             canvas.rotate(layer.rotation, centerX, centerY)
@@ -241,46 +269,54 @@ object StickerCompositor {
         return width
     }
 
-    private fun rotatedBounds(
-        left: Float,
-        top: Float,
-        right: Float,
-        bottom: Float,
-        centerX: Float,
-        centerY: Float,
-        degrees: Float,
-    ): RectF {
-        if (degrees == 0f) return RectF(left, top, right, bottom)
-        val radians = Math.toRadians(degrees.toDouble())
-        val cosValue = cos(radians).toFloat()
-        val sinValue = sin(radians).toFloat()
-        val xs = floatArrayOf(left, right, right, left)
-        val ys = floatArrayOf(top, top, bottom, bottom)
-        var minX = Float.MAX_VALUE
-        var minY = Float.MAX_VALUE
-        var maxX = -Float.MAX_VALUE
-        var maxY = -Float.MAX_VALUE
-        for (index in xs.indices) {
-            val dx = xs[index] - centerX
-            val dy = ys[index] - centerY
-            val rotatedX = centerX + dx * cosValue - dy * sinValue
-            val rotatedY = centerY + dx * sinValue + dy * cosValue
-            minX = min(minX, rotatedX)
-            minY = min(minY, rotatedY)
-            maxX = max(maxX, rotatedX)
-            maxY = max(maxY, rotatedY)
-        }
-        return RectF(minX, minY, maxX, maxY)
-    }
-
     internal data class PreparedTextLayer(
-        val layer: TextLayer,
+        val layerId: String,
         val fillLayout: StaticLayout,
         val strokeLayout: StaticLayout?,
         val contentWidth: Float,
         val contentHeight: Float,
         val layoutWidth: Int,
-    )
+        val boundsHalfWidth: Float,
+        val boundsHalfHeight: Float,
+    ) {
+        fun localBounds(layer: TextLayer): RectF {
+            val centerX = layer.centerX * CANVAS_SIZE
+            val centerY = layer.centerY * CANVAS_SIZE
+            return RectF(
+                centerX - boundsHalfWidth,
+                centerY - boundsHalfHeight,
+                centerX + boundsHalfWidth,
+                centerY + boundsHalfHeight,
+            )
+        }
+    }
+
+    /**
+     * Prepared text layouts keyed by layer style. Position and rotation are
+     * read from the live layer list on every draw, so dragging a text layer
+     * never rebuilds a StaticLayout and stays smooth at display refresh rate.
+     */
+    class TextLayouts internal constructor(
+        private val prepared: List<PreparedTextLayer>,
+    ) {
+        fun bounds(layers: List<TextLayer>): Map<String, RectF> {
+            val liveById = layers.associateBy { it.id }
+            val result = LinkedHashMap<String, RectF>(prepared.size)
+            for (item in prepared) {
+                val layer = liveById[item.layerId] ?: continue
+                result[layer.id] = item.localBounds(layer)
+            }
+            return result
+        }
+
+        fun draw(
+            canvas: Canvas,
+            layers: List<TextLayer>,
+            boundsOut: MutableMap<String, RectF>? = null,
+        ) {
+            drawTextLayers(canvas, prepared, layers, boundsOut)
+        }
+    }
 
     /**
      * Reuses text layouts across all frames of an animation, avoiding rebuilding
@@ -291,9 +327,10 @@ object StickerCompositor {
         private val transform: StickerTransform,
         layers: List<TextLayer>,
     ) {
+        private val renderLayers = layers
         private val prepared: List<PreparedTextLayer> =
             if (resources != null && layers.isNotEmpty()) prepare(resources, layers) else emptyList()
 
-        fun render(source: Bitmap): Bitmap = renderPrepared(source, transform, prepared)
+        fun render(source: Bitmap): Bitmap = renderPrepared(source, transform, prepared, renderLayers)
     }
 }

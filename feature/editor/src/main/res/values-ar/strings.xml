@@ -111,4 +111,20 @@
     <string name="font_poppins">Poppins</string>
     <string name="font_bebas">Bebas</string>
     <string name="font_lobster">Lobster</string>
+    <string name="editor_subtitle_static">ملصق ثابت · 512 × 512</string>
+    <string name="editor_subtitle_animated">ملصق متحرك · 512 × 512</string>
+    <string name="editor_tool_frame">الإطار</string>
+    <string name="editor_tool_text">النص</string>
+    <string name="editor_tool_trim">القص</string>
+    <string name="editor_tool_emoji">الإيموجي</string>
+    <string name="editor_frame_title">الإطار والتكبير</string>
+    <string name="editor_zoom_label">التكبير</string>
+    <string name="editor_zoom_value">%1$.2f×</string>
+    <string name="editor_reset_frame">إعادة ضبط الإطار</string>
+    <string name="editor_emoji_title">إيموجي الملصق</string>
+    <string name="editor_emoji_hint">يظهر بجانب الملصق في واتساب.</string>
+    <string name="editor_text_layers_count">%1$d من %2$d طبقات</string>
+    <string name="editor_text_no_layers_hint">أضف طبقة نص لكتابة شيء على الملصق.</string>
+    <string name="editor_text_px_value">%1$d بكسل</string>
+    <string name="editor_text_rotation_value">%1$d°</string>
 </resources>
