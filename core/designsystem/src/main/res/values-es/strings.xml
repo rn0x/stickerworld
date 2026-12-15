@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_report_action">Detalles</string>
+    <string name="error_report_hint">Puedes copiar este registro o enviarlo por correo; nos ayuda a corregir el problema más rápido.</string>
+    <string name="error_report_copy">Copiar registro</string>
+    <string name="error_report_email">Enviar por correo</string>
+    <string name="error_report_close">Cerrar</string>
+    <string name="error_report_copied">Registro copiado</string>
+    <string name="error_report_copy_failed">No se pudo copiar el registro</string>
+    <string name="error_report_no_email">No hay ninguna app de correo instalada</string>
+    <string name="error_report_email_subject">Informe de error - Sticker World</string>
+    <string name="error_report_clip_label">Registro de Sticker World</string>
+    <string name="exit_title">¿Salir de la aplicación?</string>
+    <string name="exit_message">Tus stickers siguen guardados en este dispositivo. Una valoración rápida nos ayuda a mejorar la app.</string>
+    <string name="exit_rate">Valorar la app</string>
+    <string name="exit_confirm">Salir</string>
+</resources>

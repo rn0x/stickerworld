@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_title">آواز والا اسٹیکر</string>
+    <string name="sound_back">واپس</string>
+    <string name="sound_subtitle">وائس نوٹ ریکارڈ کریں یا آڈیو درآمد کریں۔ اسٹیکر پر آپ کے پیک کا نام، مصنف اور ایپ آئیکن دکھائی دیتا ہے، اور WhatsApp میں ٹیپ کرنے پر آواز چلتی ہے۔</string>
+    <string name="sound_record">ریکارڈ</string>
+    <string name="sound_stop">روکیں</string>
+    <string name="sound_import">درآمد</string>
+    <string name="sound_recording">ریکارڈنگ… %1$.1f سیکنڈ / 10 سیکنڈ</string>
+    <string name="sound_ready">تیار · %1$.1f سیکنڈ</string>
+    <string name="sound_empty">ابھی کوئی آواز نہیں</string>
+    <string name="sound_play">چلائیں</string>
+    <string name="sound_stop_playback">پلے بیک روکیں</string>
+    <string name="sound_target_pack">شامل کریں</string>
+    <string name="sound_change_pack">پیک منتخب کریں</string>
+    <string name="sound_target_hint">یہ اسٹیکر اسی متحرک پیک میں محفوظ ہوتا ہے۔</string>
+    <string name="sound_existing_packs">آپ کے پیک</string>
+    <string name="sound_pack_sticker_count">%1$d اسٹیکرز</string>
+    <string name="sound_save">آواز والا اسٹیکر محفوظ کریں</string>
+    <string name="sound_saving">محفوظ ہو رہا ہے…</string>
+    <string name="sound_processing">آپ کا آواز والا اسٹیکر بنایا جا رہا ہے…</string>
+    <string name="sound_pack_dialog_title">پیک منتخب کریں</string>
+    <string name="sound_new_pack">نیا پیک</string>
+    <string name="sound_pack_name">پیک کا نام</string>
+    <string name="sound_pack_author">مصنف</string>
+    <string name="sound_default_pack_name">میری آوازیں</string>
+    <string name="sound_default_pack_author">Sticker World</string>
+    <string name="sound_pack_text_invalid">1–64 حروف استعمال کریں، بغیر &lt; &gt; / \\ : * ? \" |</string>
+    <string name="sound_choose">منتخب کریں</string>
+    <string name="sound_cancel">منسوخ</string>
+    <string name="sound_accessibility">آواز والا اسٹیکر</string>
+    <string name="sound_artwork_brand">Sticker World</string>
+    <string name="sound_message_record_failed">مائیکروفون شروع نہیں ہو سکا۔</string>
+    <string name="sound_message_recording_empty">ریکارڈنگ خالی ہے۔ دوبارہ کوشش کریں۔</string>
+    <string name="sound_message_encode_failed">آواز انکوڈ نہیں ہو سکی۔</string>
+    <string name="sound_message_import_failed">یہ آڈیو فائل پڑھی نہیں جا سکی۔</string>
+    <string name="sound_message_artwork_failed">اسٹیکر کی تصویر بنائی نہیں جا سکی۔</string>
+    <string name="sound_message_save_failed">آواز والا اسٹیکر محفوظ نہیں ہو سکا۔</string>
+    <string name="sound_message_pack_full">اس پیک میں پہلے ہی 30 اسٹیکرز ہیں۔</string>
+    <string name="sound_message_mixed">ایک پیک میں جامد اور متحرک اسٹیکرز خلط نہیں کیے جا سکتے۔</string>
+    <string name="sound_message_mic_denied">ریکارڈ کرنے کے لیے مائیکروفون کی اجازت درکار ہے۔ آپ اس کے بجائے فائل درآمد کر سکتے ہیں۔</string>
+</resources>

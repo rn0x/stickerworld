@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sticker World</string>
+    <string name="splash_tagline">Créez des stickers avec du son</string>
+    <string name="splash_loading">Préparation de votre studio…</string>
+    <string name="nav_home">Créer</string>
+    <string name="nav_library">Bibliothèque</string>
+    <string name="nav_sounds">Sons</string>
+    <string name="nav_settings">Paramètres</string>
+    <string name="nav_create">Créer</string>
+    <string name="action_back">Retour</string>
+    <string name="about_title">À propos</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_description">Créez des packs de stickers WhatsApp avec du son, entièrement hors ligne. Vos photos et vos fichiers audio ne quittent jamais cet appareil.</string>
+    <string name="about_licenses">Licences open source</string>
+    <string name="about_trait_offline">Hors ligne</string>
+    <string name="about_trait_sound">Stickers sonores</string>
+    <string name="about_trait_private">Rien n\'est envoyé</string>
+    <string name="about_privacy_title">Confidentialité</string>
+    <string name="about_privacy_text">Sticker World ne téléverse pas vos photos, vos vidéos ni vos fichiers audio. Tout le traitement se fait sur cet appareil, et l\'application n\'utilise le réseau que pour les publicités.</string>
+    <string name="about_copyright">© 2026 Sticker World</string>
+    <string name="licenses_title">Licences</string>
+    <string name="licenses_error">Impossible de charger le texte des licences.</string>
+    <string name="import_pack_title">Importer un pack de stickers</string>
+    <string name="import_pack_working">Validation du pack…</string>
+    <string name="import_pack_success">« %1$s » importé avec %2$d stickers.</string>
+    <string name="import_pack_failed">Ce fichier n\'est pas un .stkpack valide et sûr.</string>
+    <string name="import_pack_open">Ouvrir la bibliothèque</string>
+    <string name="import_pack_close">Fermer</string>
+</resources>

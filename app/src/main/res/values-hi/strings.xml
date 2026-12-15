@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sticker World</string>
+    <string name="splash_tagline">आवाज़ के साथ स्टिकर बनाएँ</string>
+    <string name="splash_loading">आपका स्टूडियो तैयार हो रहा है…</string>
+    <string name="nav_home">बनाएँ</string>
+    <string name="nav_library">लाइब्रेरी</string>
+    <string name="nav_sounds">आवाज़ें</string>
+    <string name="nav_settings">सेटिंग्स</string>
+    <string name="nav_create">बनाएँ</string>
+    <string name="action_back">वापस</string>
+    <string name="about_title">परिचय</string>
+    <string name="about_version">संस्करण %1$s</string>
+    <string name="about_description">WhatsApp स्टिकर पैक आवाज़ के साथ बनाएँ, पूरी तरह ऑफ़लाइन। आपकी फ़ोटो और ऑडियो इस डिवाइस से कभी बाहर नहीं जाते।</string>
+    <string name="about_licenses">ओपन-सोर्स लाइसेंस</string>
+    <string name="about_trait_offline">ऑफ़लाइन</string>
+    <string name="about_trait_sound">आवाज़ वाले स्टिकर</string>
+    <string name="about_trait_private">कुछ अपलोड नहीं</string>
+    <string name="about_privacy_title">निजता</string>
+    <string name="about_privacy_text">Sticker World आपकी फ़ोटो, वीडियो या ऑडियो अपलोड नहीं करता। सारी प्रोसेसिंग इसी डिवाइस पर होती है, और ऐप नेटवर्क का उपयोग केवल विज्ञापनों के लिए करता है।</string>
+    <string name="about_copyright">© 2026 Sticker World</string>
+    <string name="licenses_title">लाइसेंस</string>
+    <string name="licenses_error">लाइसेंस टेक्स्ट लोड नहीं हो सका।</string>
+    <string name="import_pack_title">स्टिकर पैक आयात करें</string>
+    <string name="import_pack_working">पैक जाँचा जा रहा है…</string>
+    <string name="import_pack_success">“%1$s” को %2$d स्टिकर के साथ आयात किया गया।</string>
+    <string name="import_pack_failed">यह फ़ाइल मान्य और सुरक्षित .stkpack नहीं है।</string>
+    <string name="import_pack_open">लाइब्रेरी खोलें</string>
+    <string name="import_pack_close">बंद करें</string>
+</resources>

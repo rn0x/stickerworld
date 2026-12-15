@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stickerworld.app/schema/stkpack-1.json",
+  "title": "Sticker World pack manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "formatVersion", "id", "identifier", "name", "publisher", "animated", "createdAt", "tray", "stickers"],
+  "properties": {
+    "format": { "const": "stickerworld.pack" },
+    "formatVersion": { "type": "integer", "minimum": 1, "maximum": 1 },
+    "id": { "type": "string", "pattern": "^[0-9a-fA-F-]{36}$" },
+    "identifier": { "type": "string", "pattern": "^[A-Za-z0-9_.\\- ]{1,128}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "publisher": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "animated": { "type": "boolean" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "appVersion": { "type": "string", "maxLength": 32 },
+    "tray": { "type": "string", "pattern": "^icons/[A-Za-z0-9_.-]{1,120}\\.png$" },
+    "stickers": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "emoji", "sha256", "width", "height", "bytes"],
+        "properties": {
+          "file": { "type": "string", "pattern": "^stickers/[A-Za-z0-9_.-]{1,120}\\.webp$" },
+          "emoji": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": { "type": "string", "minLength": 1, "maxLength": 8 }
+          },
+          "accessibility": { "type": "string", "maxLength": 255 },
+          "sound": { "type": "string", "pattern": "^sounds/[A-Za-z0-9_.-]{1,120}\\.(opus|m4a)$" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "width": { "const": 512 },
+          "height": { "const": 512 },
+          "bytes": { "type": "integer", "minimum": 1, "maximum": 512000 },
+          "durationMs": { "type": "integer", "minimum": 0, "maximum": 10000 }
+        }
+      }
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "publisherEmail": { "type": "string", "format": "email" },
+        "publisherWebsite": { "type": "string", "pattern": "^https://" },
+        "privacy": { "type": "string", "pattern": "^https://" },
+        "license": { "type": "string", "pattern": "^https://" }
+      }
+    }
+  }
+}

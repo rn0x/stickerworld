@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sticker World</string>
+    <string name="splash_tagline">Buat stiker dengan suara</string>
+    <string name="splash_loading">Menyiapkan studio Anda…</string>
+    <string name="nav_home">Buat</string>
+    <string name="nav_library">Perpustakaan</string>
+    <string name="nav_sounds">Suara</string>
+    <string name="nav_settings">Pengaturan</string>
+    <string name="nav_create">Buat</string>
+    <string name="action_back">Kembali</string>
+    <string name="about_title">Tentang</string>
+    <string name="about_version">Versi %1$s</string>
+    <string name="about_description">Buat paket stiker WhatsApp dengan suara, sepenuhnya offline. Foto dan audio Anda tidak pernah keluar dari perangkat ini.</string>
+    <string name="about_licenses">Lisensi sumber terbuka</string>
+    <string name="about_trait_offline">Offline</string>
+    <string name="about_trait_sound">Stiker bersuara</string>
+    <string name="about_trait_private">Tidak ada unggahan</string>
+    <string name="about_privacy_title">Privasi</string>
+    <string name="about_privacy_text">Sticker World tidak mengunggah foto, video, atau audio Anda. Semua pemrosesan terjadi di perangkat ini, dan aplikasi hanya memakai jaringan untuk iklan.</string>
+    <string name="about_copyright">© 2026 Sticker World</string>
+    <string name="licenses_title">Lisensi</string>
+    <string name="licenses_error">Tidak dapat memuat teks lisensi.</string>
+    <string name="import_pack_title">Impor paket stiker</string>
+    <string name="import_pack_working">Memeriksa paket…</string>
+    <string name="import_pack_success">“%1$s” diimpor dengan %2$d stiker.</string>
+    <string name="import_pack_failed">File ini bukan .stkpack yang valid dan aman.</string>
+    <string name="import_pack_open">Buka perpustakaan</string>
+    <string name="import_pack_close">Tutup</string>
+</resources>

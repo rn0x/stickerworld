@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_subtitle">Görünüm, dil ve destek</string>
+    <string name="settings_appearance">Görünüm</string>
+    <string name="settings_appearance_hint">Sticker World\'ün nasıl görüneceğini seçin</string>
+    <string name="settings_theme_dark">Koyu</string>
+    <string name="settings_theme_light">Açık</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_language">Dil</string>
+    <string name="settings_language_system">Sistem dili</string>
+    <string name="settings_language_dialog_title">Uygulama dili</string>
+    <string name="settings_language_dialog_message">Sağdan sola düzenler dahil olmak üzere tüm uygulamaya hemen uygulanır.</string>
+    <string name="settings_language_system_value">Telefon dilini izle</string>
+    <string name="settings_support">Destek</string>
+    <string name="settings_email">E-posta</string>
+    <string name="settings_whatsapp">WhatsApp</string>
+    <string name="settings_support_hint">Bir hata bildirin, özellik isteyin veya yardım isteyin — uygulama sürümünüzü içeren bir mesaj sorunları daha hızlı çözmemize yardımcı olur.</string>
+    <string name="settings_sound_support_title">Çıkartma sesleri</string>
+    <string name="settings_sound_support_hint">Paket sesleri için WhatsApp 2.26.48.10 veya daha yenisi gerekir. Güncellemek için dokunun, sonra paketi kaldırıp yeniden ekleyin.</string>
+    <string name="settings_about_section">Hakkında</string>
+    <string name="settings_about">Sticker World hakkında</string>
+    <string name="settings_licenses">Açık kaynak lisansları</string>
+    <string name="settings_version">Sürüm</string>
+    <string name="settings_footer">rn0x tarafından yapıldı</string>
+    <string name="settings_privacy_options">Gizlilik seçenekleri</string>
+    <string name="settings_privacy_options_hint">Reklam izninizi istediğiniz zaman değiştirin.</string>
+</resources>

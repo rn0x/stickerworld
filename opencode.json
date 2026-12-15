@@ -1,0 +1,33 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "docs/00-product.md",
+    "docs/01-whatsapp-contract.md",
+    "docs/04-security.md"
+  ],
+  "permissions": [
+    { "action": "external_directory", "resource": "*", "effect": "deny" },
+    { "action": "shell", "resource": "gradlew *", "effect": "allow" },
+    { "action": "shell", "resource": ".\\gradlew*", "effect": "allow" },
+    { "action": "shell", "resource": "git status*", "effect": "allow" },
+    { "action": "shell", "resource": "git diff*", "effect": "allow" },
+    { "action": "shell", "resource": "git push*", "effect": "ask" },
+    { "action": "shell", "resource": "adb *", "effect": "allow" },
+    { "action": "edit", "resource": "brand/**", "effect": "ask" },
+    { "action": "edit", "resource": "app/src/main/assets/packs/**", "effect": "ask" }
+  ],
+  "agents": {
+    "android-architect": {
+      "description": "يراجع المعمارية والوحدات والاعتماديات دون تعديل",
+      "mode": "subagent"
+    },
+    "sticker-qa": {
+      "description": "يشغّل الاختبارات ويفحص الحزم ويقارنها بمواصفة واتساب",
+      "mode": "subagent"
+    },
+    "security-reviewer": {
+      "description": "مراجعة أمنية للـ ContentProvider والاستيراد والصلاحيات",
+      "mode": "subagent"
+    }
+  }
+}

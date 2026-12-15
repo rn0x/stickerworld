@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sticker World</string>
+    <string name="splash_tagline">آواز کے ساتھ اسٹیکرز بنائیں</string>
+    <string name="splash_loading">آپ کا اسٹوڈیو تیار ہو رہا ہے…</string>
+    <string name="nav_home">بنائیں</string>
+    <string name="nav_library">لائبریری</string>
+    <string name="nav_sounds">آوازیں</string>
+    <string name="nav_settings">ترتیبات</string>
+    <string name="nav_create">بنائیں</string>
+    <string name="action_back">واپس</string>
+    <string name="about_title">تعارف</string>
+    <string name="about_version">ورژن %1$s</string>
+    <string name="about_description">آواز کے ساتھ WhatsApp اسٹیکر پیک بنائیں، مکمل طور پر آف لائن۔ آپ کی تصاویر اور آڈیو کبھی اس ڈیوائس سے باہر نہیں جاتے۔</string>
+    <string name="about_licenses">اوپن سورس لائسنس</string>
+    <string name="about_trait_offline">آف لائن</string>
+    <string name="about_trait_sound">آواز کے ساتھ اسٹیکرز</string>
+    <string name="about_trait_private">کچھ اپ لوڈ نہیں</string>
+    <string name="about_privacy_title">رازداری</string>
+    <string name="about_privacy_text">Sticker World آپ کی تصاویر، ویڈیوز یا آڈیو اپ لوڈ نہیں کرتا۔ تمام پروسیسنگ اسی ڈیوائس پر ہوتی ہے، اور ایپ نیٹ ورک صرف اشتہارات کے لیے استعمال کرتی ہے۔</string>
+    <string name="about_copyright">© 2026 Sticker World</string>
+    <string name="licenses_title">لائسنس</string>
+    <string name="licenses_error">لائسنس متن لوڈ نہیں ہو سکا۔</string>
+    <string name="import_pack_title">اسٹیکر پیک درآمد کریں</string>
+    <string name="import_pack_working">پیک کی تصدیق ہو رہی ہے…</string>
+    <string name="import_pack_success">“%1$s” %2$d اسٹیکرز کے ساتھ درآمد ہو گیا۔</string>
+    <string name="import_pack_failed">یہ فائل درست اور محفوظ .stkpack نہیں ہے۔</string>
+    <string name="import_pack_open">لائبریری کھولیں</string>
+    <string name="import_pack_close">بند کریں</string>
+</resources>

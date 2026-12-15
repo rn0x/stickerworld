@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_report_action">تفصیلات</string>
+    <string name="error_report_hint">آپ یہ لاگ کاپی کر سکتے ہیں یا ای میل سے بھیج سکتے ہیں؛ اس سے ہمیں مسئلہ جلد ٹھیک کرنے میں مدد ملتی ہے۔</string>
+    <string name="error_report_copy">لاگ کاپی کریں</string>
+    <string name="error_report_email">ای میل سے بھیجیں</string>
+    <string name="error_report_close">بند کریں</string>
+    <string name="error_report_copied">لاگ کاپی ہو گئی</string>
+    <string name="error_report_copy_failed">لاگ کاپی نہیں ہو سکی</string>
+    <string name="error_report_no_email">کوئی ای میل ایپ انسٹال نہیں ہے</string>
+    <string name="error_report_email_subject">Sticker World خرابی کی رپورٹ</string>
+    <string name="error_report_clip_label">Sticker World لاگ</string>
+    <string name="exit_title">ایپ سے باہر نکلیں؟</string>
+    <string name="exit_message">آپ کے اسٹیکرز اسی ڈیوائس پر محفوظ رہیں گے۔ ایک مختصر ریٹنگ ایپ کو بہتر بنانے میں مدد دیتی ہے۔</string>
+    <string name="exit_rate">ایپ کو ریٹ کریں</string>
+    <string name="exit_confirm">باہر نکلیں</string>
+</resources>

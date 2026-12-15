@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>لوحة تحكم مكتبة الملصقات</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main id="app" class="app">
+    <section id="login-view" class="login-wrap hidden">
+      <form id="login-form" class="card login-card" autocomplete="on">
+        <div class="brand-mark" aria-hidden="true">SW</div>
+        <h1>لوحة تحكم المكتبة</h1>
+        <p class="muted">سجّل الدخول لإدارة الحزم العامة التي تظهر داخل التطبيق.</p>
+        <label for="password">كلمة المرور</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" minlength="1" required>
+        <p id="login-error" class="error hidden" role="alert"></p>
+        <button type="submit" id="login-btn" class="btn primary">تسجيل الدخول</button>
+      </form>
+    </section>
+
+    <section id="dash-view" class="hidden">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark small" aria-hidden="true">SW</div>
+          <div>
+            <h1>مكتبة الملصقات</h1>
+            <p class="muted">ارفع حزمة <code>.stkpack</code> واختر فئتها؛ يتم تحديث الكتالوج والأغلفة تلقائيًا.</p>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn ghost" type="button">تسجيل الخروج</button>
+      </header>
+
+      <section class="stats" aria-label="ملخص المكتبة">
+        <div class="stat-card"><span class="stat-label">عدد الحزم</span><strong id="stat-count">0</strong></div>
+        <div class="stat-card"><span class="stat-label">الحجم الإجمالي</span><strong id="stat-size">0 MB</strong></div>
+        <div class="stat-card wide"><span class="stat-label">روابط عامة</span><code dir="ltr">/library/catalog.json</code></div>
+      </section>
+
+      <section class="card">
+        <h2>رفع حزمة جديدة</h2>
+        <form id="upload-form" class="upload-form">
+          <div id="dropzone" class="dropzone" tabindex="0">
+            <input id="pack-file" type="file" accept=".stkpack" hidden>
+            <div class="dropzone-icon" aria-hidden="true">⬆</div>
+            <p class="dropzone-title">اسحب ملف <code>.stkpack</code> إلى هنا أو اضغط للاختيار</p>
+            <p id="file-info" class="muted">الحد الأقصى 64MB • يجب أن يكون الأرشيف صالحًا حسب مواصفة Sticker World</p>
+          </div>
+          <div class="upload-row">
+            <label>الفئة
+              <select id="upload-category" required>
+                <option value="FUNNY">مضحكة</option>
+                <option value="TEXT">كتابة</option>
+                <option value="ISLAMIC">إسلامية</option>
+                <option value="LOVE">حب</option>
+                <option value="OTHER">غير ذلك</option>
+              </select>
+            </label>
+            <label class="checkbox-label">
+              <input id="upload-replace" type="checkbox">
+              استبدال حزمة موجودة بنفس المعرّف (يرفع رقم الإصدار)
+            </label>
+            <button id="upload-btn" class="btn primary" type="submit">رفع الحزمة</button>
+          </div>
+          <div id="upload-progress-wrap" class="progress-wrap hidden">
+            <div class="progress"><div id="upload-progress" class="progress-bar"></div></div>
+            <span id="upload-progress-text" class="muted">0%</span>
+          </div>
+          <p id="upload-status" class="error hidden" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="packs-section">
+        <div class="section-head">
+          <h2>الحزم المنشورة</h2>
+          <button id="refresh-btn" class="btn ghost" type="button">تحديث</button>
+        </div>
+        <div id="packs-empty" class="empty hidden">لا توجد حزم بعد. ارفع أول حزمة للبدء.</div>
+        <div id="packs-grid" class="packs-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_report_action">Ayrıntılar</string>
+    <string name="error_report_hint">Bu günlüğü kopyalayabilir veya e-postayla gönderebilirsiniz; sorunu daha hızlı düzeltmemize yardımcı olur.</string>
+    <string name="error_report_copy">Günlüğü kopyala</string>
+    <string name="error_report_email">E-posta ile gönder</string>
+    <string name="error_report_close">Kapat</string>
+    <string name="error_report_copied">Günlük kopyalandı</string>
+    <string name="error_report_copy_failed">Günlük kopyalanamadı</string>
+    <string name="error_report_no_email">E-posta uygulaması yüklü değil</string>
+    <string name="error_report_email_subject">Sticker World hata raporu</string>
+    <string name="error_report_clip_label">Sticker World günlüğü</string>
+    <string name="exit_title">Uygulamadan çıkılsın mı?</string>
+    <string name="exit_message">Çıkartmaların bu cihazda kayıtlı kalır. Kısa bir puanlama uygulamayı geliştirmemize yardımcı olur.</string>
+    <string name="exit_rate">Uygulamayı puanla</string>
+    <string name="exit_confirm">Çık</string>
+</resources>

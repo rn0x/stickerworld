@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_subtitle">रूप-रंग, भाषा और सहायता</string>
+    <string name="settings_appearance">रूप-रंग</string>
+    <string name="settings_appearance_hint">चुनें कि Sticker World कैसा दिखे</string>
+    <string name="settings_theme_dark">गहरा</string>
+    <string name="settings_theme_light">हल्का</string>
+    <string name="settings_theme_system">सिस्टम</string>
+    <string name="settings_language">भाषा</string>
+    <string name="settings_language_system">सिस्टम भाषा</string>
+    <string name="settings_language_dialog_title">ऐप की भाषा</string>
+    <string name="settings_language_dialog_message">यह तुरंत पूरे ऐप पर लागू होता है, दाएँ-से-बाएँ लेआउट सहित।</string>
+    <string name="settings_language_system_value">फ़ोन की भाषा अपनाएँ</string>
+    <string name="settings_support">सहायता</string>
+    <string name="settings_email">ईमेल</string>
+    <string name="settings_whatsapp">WhatsApp</string>
+    <string name="settings_support_hint">बग बताएँ, नई सुविधा का अनुरोध करें या मदद माँगें — अपने ऐप संस्करण के साथ भेजा संदेश हमें जल्दी ठीक करने में मदद करता है।</string>
+    <string name="settings_sound_support_title">स्टिकर की आवाज़ें</string>
+    <string name="settings_sound_support_hint">पैक की आवाज़ों के लिए WhatsApp 2.26.48.10 या नया चाहिए। अपडेट करने के लिए टैप करें, फिर पैक हटाकर दोबारा जोड़ें।</string>
+    <string name="settings_about_section">परिचय</string>
+    <string name="settings_about">Sticker World के बारे में</string>
+    <string name="settings_licenses">ओपन-सोर्स लाइसेंस</string>
+    <string name="settings_version">संस्करण</string>
+    <string name="settings_footer">rn0x द्वारा बनाया गया</string>
+    <string name="settings_privacy_options">गोपनीयता विकल्प</string>
+    <string name="settings_privacy_options_hint">अपनी विज्ञापन सहमति कभी भी बदलें।</string>
+</resources>

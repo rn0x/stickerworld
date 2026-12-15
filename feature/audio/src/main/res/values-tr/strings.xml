@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_title">Sesli çıkartma</string>
+    <string name="sound_back">Geri</string>
+    <string name="sound_subtitle">Sesli bir not kaydedin veya ses içe aktarın. Çıkartma paket adınızı, yazarı ve uygulama simgesini gösterir ve WhatsApp\'ta dokunulduğunda sesi çalar.</string>
+    <string name="sound_record">Kaydet</string>
+    <string name="sound_stop">Durdur</string>
+    <string name="sound_import">İçe aktar</string>
+    <string name="sound_recording">Kaydediliyor… %1$.1f sn / 10 sn</string>
+    <string name="sound_ready">Hazır · %1$.1f sn</string>
+    <string name="sound_empty">Henüz ses yok</string>
+    <string name="sound_play">Çal</string>
+    <string name="sound_stop_playback">Çalmayı durdur</string>
+    <string name="sound_target_pack">Şuraya ekle</string>
+    <string name="sound_change_pack">Paket seç</string>
+    <string name="sound_target_hint">Bu çıkartma bu hareketli paketin içine kaydedilir.</string>
+    <string name="sound_existing_packs">Paketleriniz</string>
+    <string name="sound_pack_sticker_count">%1$d çıkartma</string>
+    <string name="sound_save">Sesli çıkartmayı kaydet</string>
+    <string name="sound_saving">Kaydediliyor…</string>
+    <string name="sound_processing">Sesli çıkartmanız oluşturuluyor…</string>
+    <string name="sound_pack_dialog_title">Paket seç</string>
+    <string name="sound_new_pack">Yeni paket</string>
+    <string name="sound_pack_name">Paket adı</string>
+    <string name="sound_pack_author">Yazar</string>
+    <string name="sound_default_pack_name">Seslerim</string>
+    <string name="sound_default_pack_author">Sticker World</string>
+    <string name="sound_pack_text_invalid">1–64 karakter kullanın; &lt; &gt; / \\ : * ? \" | içermesin</string>
+    <string name="sound_choose">Seç</string>
+    <string name="sound_cancel">İptal</string>
+    <string name="sound_accessibility">Sesli çıkartma</string>
+    <string name="sound_artwork_brand">Sticker World</string>
+    <string name="sound_message_record_failed">Mikrofon başlatılamadı.</string>
+    <string name="sound_message_recording_empty">Kayıt boş. Tekrar deneyin.</string>
+    <string name="sound_message_encode_failed">Ses kodlanamadı.</string>
+    <string name="sound_message_import_failed">Bu ses dosyası okunamadı.</string>
+    <string name="sound_message_artwork_failed">Çıkartma görseli çizilemedi.</string>
+    <string name="sound_message_save_failed">Sesli çıkartma kaydedilemedi.</string>
+    <string name="sound_message_pack_full">Bu pakette zaten 30 çıkartma var.</string>
+    <string name="sound_message_mixed">Bir pakette sabit ve hareketli çıkartmalar birlikte olamaz.</string>
+    <string name="sound_message_mic_denied">Kayıt için mikrofon izni gerekli. Bunun yerine bir dosya içe aktarabilirsiniz.</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_title">आवाज़ वाला स्टिकर</string>
+    <string name="sound_back">वापस</string>
+    <string name="sound_subtitle">वॉइस नोट रिकॉर्ड करें या ऑडियो आयात करें। स्टिकर पर आपके पैक का नाम, लेखक और ऐप आइकन दिखता है, और WhatsApp में टैप करने पर आवाज़ चलती है।</string>
+    <string name="sound_record">रिकॉर्ड</string>
+    <string name="sound_stop">रोकें</string>
+    <string name="sound_import">आयात</string>
+    <string name="sound_recording">रिकॉर्डिंग… %1$.1f सेकंड / 10 सेकंड</string>
+    <string name="sound_ready">तैयार · %1$.1f सेकंड</string>
+    <string name="sound_empty">अभी कोई आवाज़ नहीं</string>
+    <string name="sound_play">चलाएँ</string>
+    <string name="sound_stop_playback">चलाना रोकें</string>
+    <string name="sound_target_pack">इसमें जोड़ें</string>
+    <string name="sound_change_pack">पैक चुनें</string>
+    <string name="sound_target_hint">यह स्टिकर इस एनिमेटेड पैक के अंदर सेव होता है।</string>
+    <string name="sound_existing_packs">आपके पैक</string>
+    <string name="sound_pack_sticker_count">%1$d स्टिकर</string>
+    <string name="sound_save">आवाज़ वाला स्टिकर सेव करें</string>
+    <string name="sound_saving">सेव हो रहा है…</string>
+    <string name="sound_processing">आपका आवाज़ वाला स्टिकर बन रहा है…</string>
+    <string name="sound_pack_dialog_title">पैक चुनें</string>
+    <string name="sound_new_pack">नया पैक</string>
+    <string name="sound_pack_name">पैक का नाम</string>
+    <string name="sound_pack_author">लेखक</string>
+    <string name="sound_default_pack_name">मेरी आवाज़ें</string>
+    <string name="sound_default_pack_author">Sticker World</string>
+    <string name="sound_pack_text_invalid">1–64 अक्षर इस्तेमाल करें, इनके बिना: &lt; &gt; / \\ : * ? \" |</string>
+    <string name="sound_choose">चुनें</string>
+    <string name="sound_cancel">रद्द करें</string>
+    <string name="sound_accessibility">आवाज़ वाला स्टिकर</string>
+    <string name="sound_artwork_brand">Sticker World</string>
+    <string name="sound_message_record_failed">माइक्रोफ़ोन शुरू नहीं हो सका।</string>
+    <string name="sound_message_recording_empty">रिकॉर्डिंग खाली है। फिर कोशिश करें।</string>
+    <string name="sound_message_encode_failed">आवाज़ एनकोड नहीं हो सकी।</string>
+    <string name="sound_message_import_failed">यह ऑडियो फ़ाइल पढ़ी नहीं जा सकी।</string>
+    <string name="sound_message_artwork_failed">स्टिकर की तस्वीर बनाई नहीं जा सकी।</string>
+    <string name="sound_message_save_failed">आवाज़ वाला स्टिकर सेव नहीं हो सका।</string>
+    <string name="sound_message_pack_full">इस पैक में पहले से 30 स्टिकर हैं।</string>
+    <string name="sound_message_mixed">एक पैक में स्थिर और एनिमेटेड स्टिकर साथ नहीं रखे जा सकते।</string>
+    <string name="sound_message_mic_denied">रिकॉर्ड करने के लिए माइक्रोफ़ोन अनुमति चाहिए। आप फ़ाइल आयात भी कर सकते हैं।</string>
+</resources>

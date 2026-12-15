@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_report_action">Details</string>
+    <string name="error_report_hint">Copy this log or email it to us. It helps us fix the problem faster.</string>
+    <string name="error_report_copy">Copy log</string>
+    <string name="error_report_email">Send by email</string>
+    <string name="error_report_close">Close</string>
+    <string name="error_report_copied">Log copied</string>
+    <string name="error_report_copy_failed">Could not copy the log</string>
+    <string name="error_report_no_email">No email app is installed</string>
+    <string name="error_report_email_subject">Sticker World error report</string>
+    <string name="error_report_clip_label">Sticker World log</string>
+    <string name="support_email" translatable="false">rn0x.me@gmail.com</string>
+    <string name="exit_title">Leave the app?</string>
+    <string name="exit_message">Your stickers stay saved on this device. A quick rating helps us make the app better.</string>
+    <string name="exit_rate">Rate the app</string>
+    <string name="exit_confirm">Exit</string>
+</resources>

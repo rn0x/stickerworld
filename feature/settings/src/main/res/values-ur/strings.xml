@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">ترتیبات</string>
+    <string name="settings_subtitle">ظاہری شکل، زبان اور معاونت</string>
+    <string name="settings_appearance">ظاہری شکل</string>
+    <string name="settings_appearance_hint">منتخب کریں کہ Sticker World کیسی دکھے</string>
+    <string name="settings_theme_dark">گہرا</string>
+    <string name="settings_theme_light">ہلکا</string>
+    <string name="settings_theme_system">سسٹم</string>
+    <string name="settings_language">زبان</string>
+    <string name="settings_language_system">سسٹم زبان</string>
+    <string name="settings_language_dialog_title">ایپ کی زبان</string>
+    <string name="settings_language_dialog_message">فوری طور پر پوری ایپ پر لاگو ہوتی ہے، بشمول دائیں سے بائیں ترتیب۔</string>
+    <string name="settings_language_system_value">فون کی زبان کے مطابق</string>
+    <string name="settings_support">معاونت</string>
+    <string name="settings_email">ای میل</string>
+    <string name="settings_whatsapp">WhatsApp</string>
+    <string name="settings_support_hint">بگ رپورٹ کریں، نئی خصوصیت کی درخواست کریں، یا مدد مانگیں — ایپ کے ورژن کے ساتھ پیغام بھیجیں تو ہم جلد ٹھیک کر سکیں گے۔</string>
+    <string name="settings_sound_support_title">اسٹیکر کی آوازیں</string>
+    <string name="settings_sound_support_hint">پیک کی آواز کے لیے WhatsApp 2.26.48.10 یا نیا ورژن درکار ہے۔ اپ ڈیٹ کرنے کے لیے ٹیپ کریں، پھر پیک ہٹا کر دوبارہ شامل کریں۔</string>
+    <string name="settings_about_section">تعارف</string>
+    <string name="settings_about">Sticker World کے بارے میں</string>
+    <string name="settings_licenses">اوپن سورس لائسنس</string>
+    <string name="settings_version">ورژن</string>
+    <string name="settings_footer">تیار کردہ: rn0x</string>
+    <string name="settings_privacy_options">رازداری کے اختیارات</string>
+    <string name="settings_privacy_options_hint">اشتہارات کی رضامندی کسی بھی وقت بدلیں۔</string>
+</resources>

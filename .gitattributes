@@ -1,0 +1,24 @@
+# Normalize text files to LF in the repository.
+* text=auto eol=lf
+
+# Windows scripts keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Gradle wrapper must stay executable on Unix.
+gradlew text eol=lf
+
+# Binary assets (no EOL conversion, no diff).
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.jar binary
+*.so binary
+*.aab binary
+*.apk binary
+*.stkpack binary
+*.jks binary
+*.keystore binary

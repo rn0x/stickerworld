@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_subtitle">Tampilan, bahasa, dan dukungan</string>
+    <string name="settings_appearance">Tampilan</string>
+    <string name="settings_appearance_hint">Pilih tampilan Sticker World</string>
+    <string name="settings_theme_dark">Gelap</string>
+    <string name="settings_theme_light">Terang</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_language">Bahasa</string>
+    <string name="settings_language_system">Bahasa sistem</string>
+    <string name="settings_language_dialog_title">Bahasa aplikasi</string>
+    <string name="settings_language_dialog_message">Langsung berlaku untuk seluruh aplikasi, termasuk tata letak kanan ke kiri.</string>
+    <string name="settings_language_system_value">Ikuti bahasa ponsel</string>
+    <string name="settings_support">Dukungan</string>
+    <string name="settings_email">Email</string>
+    <string name="settings_whatsapp">WhatsApp</string>
+    <string name="settings_support_hint">Laporkan bug, ajukan fitur, atau minta bantuan — pesan yang menyertakan versi aplikasi membantu kami memperbaikinya lebih cepat.</string>
+    <string name="settings_sound_support_title">Suara stiker</string>
+    <string name="settings_sound_support_hint">Suara paket memerlukan WhatsApp 2.26.48.10 atau lebih baru. Ketuk untuk memperbarui, lalu hapus dan tambahkan kembali paket.</string>
+    <string name="settings_about_section">Tentang</string>
+    <string name="settings_about">Tentang Sticker World</string>
+    <string name="settings_licenses">Lisensi sumber terbuka</string>
+    <string name="settings_version">Versi</string>
+    <string name="settings_footer">Dibuat oleh rn0x</string>
+    <string name="settings_privacy_options">Opsi privasi</string>
+    <string name="settings_privacy_options_hint">Ubah persetujuan iklan kapan saja.</string>
+</resources>

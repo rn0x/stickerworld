@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sticker World</string>
+    <string name="splash_tagline">Sesli çıkartmalar oluştur</string>
+    <string name="splash_loading">Stüdyonuz hazırlanıyor…</string>
+    <string name="nav_home">Oluştur</string>
+    <string name="nav_library">Kitaplık</string>
+    <string name="nav_sounds">Sesler</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="nav_create">Oluştur</string>
+    <string name="action_back">Geri</string>
+    <string name="about_title">Hakkında</string>
+    <string name="about_version">Sürüm %1$s</string>
+    <string name="about_description">Sesli WhatsApp çıkartma paketlerini tamamen çevrimdışı oluşturun. Fotoğraflarınız ve sesleriniz bu cihazdan asla çıkmaz.</string>
+    <string name="about_licenses">Açık kaynak lisansları</string>
+    <string name="about_trait_offline">Çevrimdışı</string>
+    <string name="about_trait_sound">Sesli çıkartmalar</string>
+    <string name="about_trait_private">Hiçbir şey yüklenmez</string>
+    <string name="about_privacy_title">Gizlilik</string>
+    <string name="about_privacy_text">Sticker World fotoğraflarınızı, videolarınızı veya seslerinizi yüklemez. Tüm işlemler bu cihazda gerçekleşir ve uygulama ağı yalnızca reklamlar için kullanır.</string>
+    <string name="about_copyright">© 2026 Sticker World</string>
+    <string name="licenses_title">Lisanslar</string>
+    <string name="licenses_error">Lisans metni yüklenemedi.</string>
+    <string name="import_pack_title">Çıkartma paketini içe aktar</string>
+    <string name="import_pack_working">Paket doğrulanıyor…</string>
+    <string name="import_pack_success">“%1$s” %2$d çıkartmayla içe aktarıldı.</string>
+    <string name="import_pack_failed">Bu dosya geçerli ve güvenli bir .stkpack değil.</string>
+    <string name="import_pack_open">Kitaplığı aç</string>
+    <string name="import_pack_close">Kapat</string>
+</resources>

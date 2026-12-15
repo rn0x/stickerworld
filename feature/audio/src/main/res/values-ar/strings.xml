@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_title">ملصق صوتي</string>
+    <string name="sound_back">رجوع</string>
+    <string name="sound_subtitle">سجّل ملاحظة صوتية أو استورد ملفًا. يعرض الملصق اسم الحزمة والمؤلف وأيقونة التطبيق، ويشغّل الصوت عند النقر عليه في واتساب.</string>
+    <string name="sound_record">تسجيل</string>
+    <string name="sound_stop">إيقاف</string>
+    <string name="sound_import">استيراد</string>
+    <string name="sound_recording">جارٍ التسجيل… %1$.1f ث / 10 ث</string>
+    <string name="sound_ready">جاهز · %1$.1f ث</string>
+    <string name="sound_empty">لا يوجد صوت بعد</string>
+    <string name="sound_play">تشغيل</string>
+    <string name="sound_stop_playback">إيقاف التشغيل</string>
+    <string name="sound_target_pack">الإضافة إلى</string>
+    <string name="sound_change_pack">اختيار حزمة</string>
+    <string name="sound_target_hint">يُحفظ هذا الملصق داخل هذه الحزمة المتحركة.</string>
+    <string name="sound_existing_packs">حزمك</string>
+    <string name="sound_pack_sticker_count">%1$d ملصقات</string>
+    <string name="sound_save">حفظ الملصق الصوتي</string>
+    <string name="sound_saving">جارٍ الحفظ…</string>
+    <string name="sound_processing">جارٍ إنشاء الملصق الصوتي…</string>
+    <string name="sound_pack_dialog_title">اختر حزمة</string>
+    <string name="sound_new_pack">حزمة جديدة</string>
+    <string name="sound_pack_name">اسم الحزمة</string>
+    <string name="sound_pack_author">المؤلف</string>
+    <string name="sound_default_pack_name">أصواتي</string>
+    <string name="sound_default_pack_author">عالم الملصقات</string>
+    <string name="sound_pack_text_invalid">استخدم 1–64 حرفًا بدون &lt; &gt; / \\ : * ? \" |</string>
+    <string name="sound_choose">اختيار</string>
+    <string name="sound_cancel">إلغاء</string>
+    <string name="sound_accessibility">ملصق صوتي</string>
+    <string name="sound_artwork_brand">عالم الملصقات</string>
+    <string name="sound_message_record_failed">تعذّر تشغيل الميكروفون.</string>
+    <string name="sound_message_recording_empty">التسجيل فارغ. جرّب مرة أخرى.</string>
+    <string name="sound_message_encode_failed">تعذّر ترميز الصوت.</string>
+    <string name="sound_message_import_failed">تعذّرت قراءة ملف الصوت.</string>
+    <string name="sound_message_artwork_failed">تعذّر رسم خلفية الملصق.</string>
+    <string name="sound_message_save_failed">تعذّر حفظ الملصق الصوتي.</string>
+    <string name="sound_message_pack_full">هذه الحزمة تحتوي 30 ملصقًا بالفعل.</string>
+    <string name="sound_message_mixed">لا يمكن خلط الملصقات الثابتة والمتحركة في حزمة واحدة.</string>
+    <string name="sound_message_mic_denied">يلزم إذن الميكروفون للتسجيل. يمكنك استيراد ملف بدلًا من ذلك.</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Appearance, language and support</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_appearance_hint">Pick how Sticker World looks</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_system">System language</string>
+    <string name="settings_language_dialog_title">App language</string>
+    <string name="settings_language_dialog_message">Applies to the whole app right away, including right-to-left layouts.</string>
+    <string name="settings_language_system_value">Follow phone language</string>
+    <string name="settings_support">Support</string>
+    <string name="settings_email">Email</string>
+    <string name="settings_whatsapp">WhatsApp</string>
+    <string name="settings_support_hint">Report a bug, request a feature, or ask for help — a message with your app version helps us fix things faster.</string>
+    <string name="settings_sound_support_title">Sticker sounds</string>
+    <string name="settings_sound_support_hint">Pack sounds need WhatsApp 2.26.48.10 or newer. Tap to update, then remove and re-add the pack.</string>
+    <string name="settings_about_section">About</string>
+    <string name="settings_about">About Sticker World</string>
+    <string name="settings_licenses">Open-source licenses</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_footer">Made by rn0x</string>
+
+    <!-- LRI/PDI isolates keep the number left-to-right inside RTL layouts. -->
+    <string name="support_whatsapp_display" translatable="false">&#x2066;+966 55 355 6010&#x2069;</string>
+    <string name="support_whatsapp_url" translatable="false">https://wa.me/966553556010</string>
+
+    <string name="language_name_ar" translatable="false">العربية</string>
+    <string name="language_name_en" translatable="false">English</string>
+    <string name="language_name_fr" translatable="false">Français</string>
+    <string name="language_name_es" translatable="false">Español</string>
+    <string name="language_name_tr" translatable="false">Türkçe</string>
+    <string name="language_name_hi" translatable="false">हिन्दी</string>
+    <string name="language_name_in" translatable="false">Bahasa Indonesia</string>
+    <string name="language_name_ur" translatable="false">اردو</string>
+    <string name="settings_privacy_options">Privacy options</string>
+    <string name="settings_privacy_options_hint">Change your ad consent at any time.</string>
+</resources>

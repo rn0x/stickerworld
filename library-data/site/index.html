@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title">Sticker World — عالم الملصقات</title>
+  <meta name="description" data-i18n="metaDesc" content="تطبيق أندرويد لصناعة ملصقات واتساب الثابتة والمتحركة والملصقات الصوتية.">
+  <meta name="theme-color" content="#0B0B12">
+  <link rel="icon" type="image/png" href="/site/assets/icon-256.png">
+  <link rel="stylesheet" href="/site/style.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Sticker World">
+        <img src="/site/assets/icon-256.png" alt="" width="44" height="44">
+        <span class="brand-text">
+          <strong>Sticker World</strong>
+          <small data-i18n="brandTag">عالم الملصقات</small>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="#features" data-i18n="navFeatures">المميزات</a>
+        <a href="#gallery" data-i18n="navGallery">الشاشات</a>
+        <a href="#download" data-i18n="navDownload">التحميل</a>
+        <a href="#contact" data-i18n="navContact">التواصل</a>
+      </nav>
+      <button id="lang-toggle" class="lang-btn" type="button" aria-label="Change language">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy reveal">
+        <span class="pill" data-i18n="heroBadge">تطبيق أندرويد لصناعة ملصقات واتساب</span>
+        <h1 data-i18n="heroTitle">اصنع ملصقات واتساب بصوتك ولمستك</h1>
+        <p class="lead" data-i18n="heroSub">حوّل صورك ومقاطعك وتسجيلاتك الصوتية إلى ملصقات ثابتة ومتحركة بصوت، ونظّمها في حزم جاهزة لواتساب.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" data-config="playUrl" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.8-8.8v-.2L3.7 2.2l-.1.1zm11.9 11.9-2.9-2.9v-.2l2.9-2.9.1.1 3.4 1.9c1 .6 1 1.5 0 2.1l-3.4 1.9h-.1zM5.9 21.4l7.6-7.6 2.4 2.4-5 2.8c-1.7 1-3.4.7-5 2.4zM5.9 2.6c1.6 1.7 3.3 1.4 5 2.4l5 2.8-2.4 2.4L5.9 2.6z" fill="currentColor"/></svg>
+            <span data-i18n="btnPlay">احصل عليه من Google Play</span>
+          </a>
+          <a class="btn btn-ghost" data-config="githubUrl" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.6 3.3-1.2 3.3-1.2.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z" fill="currentColor"/></svg>
+            <span data-i18n="btnGithub">GitHub</span>
+          </a>
+        </div>
+        <ul class="hero-meta">
+          <li data-i18n="metaAndroid">Android 8.0+</li>
+          <li data-i18n="metaLang">عربي / English</li>
+          <li data-i18n="metaVersion">الإصدار 1.0.0</li>
+        </ul>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="phone-frame">
+          <img id="hero-shot" class="hero-shot" src="/site/assets/screens/ar-01-home.webp" alt="Sticker World" width="540" height="960">
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="featuresEyebrow">المميزات</span>
+        <h2 data-i18n="featuresTitle">كل ما تحتاجه لصناعة ملصقات احترافية</h2>
+        <p data-i18n="featuresSub">أدوات بسيطة وقوية لتحويل أي لحظة إلى ملصق جاهز لواتساب.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <div class="feature-icon">🖼️</div>
+          <h3 data-i18n="f1Title">ملصقات ثابتة ومتحركة</h3>
+          <p data-i18n="f1Text">حوّل الصور ومقاطع الفيديو وملفات GIF إلى ملصقات مقاس 512×512 بجودة عالية.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon">🎙️</div>
+          <h3 data-i18n="f2Title">ملصقات بصوت</h3>
+          <p data-i18n="f2Text">سجّل صوتك أو أضف مقطعًا صوتيًا لأي ملصق متحرك بصيغة Opus.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon">📚</div>
+          <h3 data-i18n="f3Title">مكتبة حزم عامة</h3>
+          <p data-i18n="f3Text">تصفّح مكتبة الحزم المنشورة ونزّل ما يعجبك بضغطة زر.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon">✂️</div>
+          <h3 data-i18n="f4Title">محرر متكامل</h3>
+          <p data-i18n="f4Text">قصّ، أضف نصوصًا وإيموجي، ورتّب الملصقات داخل الحزمة بسهولة.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon">🌍</div>
+          <h3 data-i18n="f5Title">دعم كامل للعربية</h3>
+          <p data-i18n="f5Text">واجهة عربية RTL مع أوضاع المظهر الداكن والفاتح.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon">💬</div>
+          <h3 data-i18n="f6Title">جاهز لواتساب</h3>
+          <p data-i18n="f6Text">أضف أي حزمة إلى واتساب أو واتساب بزنس مباشرة.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery" class="section container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="galleryEyebrow">المعرض</span>
+        <h2 data-i18n="galleryTitle">شاشات التطبيق</h2>
+        <p data-i18n="gallerySub">لقطات حقيقية من التطبيق — بدّل اللغة لمشاهدة الواجهتين.</p>
+      </div>
+      <div id="gallery-track" class="gallery-track" aria-live="polite"></div>
+    </section>
+
+    <section class="section container steps-section">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="stepsEyebrow">ثلاث خطوات</span>
+        <h2 data-i18n="stepsTitle">كيف تصنع ملصقك؟</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num">1</span>
+          <h3 data-i18n="s1Title">اختر نوع الحزمة</h3>
+          <p data-i18n="s1Text">ثابتة أو متحركة، وسمّها كما تحب.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">2</span>
+          <h3 data-i18n="s2Title">أضف المحتوى</h3>
+          <p data-i18n="s2Text">صور وفيديو وGIF، أو صوت عبر الميكروفون.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">3</span>
+          <h3 data-i18n="s3Title">أضف إلى واتساب</h3>
+          <p data-i18n="s3Text">راجع ملصقاتك ثم أضف الحزمة بضغطة واحدة.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="download" class="section container">
+      <div class="download-card reveal">
+        <div class="download-copy">
+          <span class="eyebrow" data-i18n="downloadEyebrow">التحميل</span>
+          <h2 data-i18n="downloadTitle">حمّل Sticker World الآن</h2>
+          <p data-i18n="downloadSub">متاح على Google Play، وتجد الإصدارات والمستودع على GitHub.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" data-config="playUrl" target="_blank" rel="noopener">
+              <span data-i18n="btnPlay">احصل عليه من Google Play</span>
+            </a>
+            <a class="btn btn-ghost" data-config="githubUrl" target="_blank" rel="noopener">
+              <span data-i18n="btnGithub">GitHub</span>
+            </a>
+          </div>
+          <p class="fine-print" data-i18n="downloadNote">Android 8.0 أو أحدث • الإصدار 1.0.0</p>
+        </div>
+        <div class="download-art">
+          <img id="feature-shot" src="/site/assets/feature-ar.webp" alt="Sticker World" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="contactEyebrow">التواصل</span>
+        <h2 data-i18n="contactTitle">تواصل معنا</h2>
+        <p data-i18n="contactSub">اقتراح، مشكلة، أو فكرة؟ نحب نسمع منك.</p>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-card reveal" data-config="emailUrl">
+          <span class="contact-icon">✉️</span>
+          <strong data-i18n="contactEmail">البريد الإلكتروني</strong>
+          <span class="contact-value">rn0x.me@gmail.com</span>
+        </a>
+        <a class="contact-card reveal" data-config="githubUrl" target="_blank" rel="noopener">
+          <span class="contact-icon">🐙</span>
+          <strong>GitHub</strong>
+          <span class="contact-value" data-config-text="githubLabel">github.com/rn0x</span>
+        </a>
+        <a class="contact-card reveal" data-config="whatsappUrl" target="_blank" rel="noopener">
+          <span class="contact-icon">💬</span>
+          <strong data-i18n="contactWhatsApp">واتساب</strong>
+          <span class="contact-value" data-config-text="whatsappLabel">+966 55 355 6010</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/site/assets/icon-256.png" alt="" width="32" height="32">
+        <span>Sticker World</span>
+      </div>
+      <p class="footer-note" data-i18n="footerNote">Sticker World تطبيق مستقل، وغير تابع لشركة WhatsApp LLC أو Meta Platforms, Inc.</p>
+      <div class="footer-links">
+        <a href="/privacy-policy/" data-i18n="footerPrivacy">سياسة الخصوصية</a>
+        <a href="#contact" data-i18n="footerContact">التواصل</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/site/app.js"></script>
+</body>
+</html>

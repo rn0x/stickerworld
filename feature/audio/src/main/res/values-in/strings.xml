@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_title">Stiker suara</string>
+    <string name="sound_back">Kembali</string>
+    <string name="sound_subtitle">Rekam pesan suara atau impor audio. Stiker menampilkan nama paket, penulis, dan ikon aplikasi, lalu memutar suara saat diketuk di WhatsApp.</string>
+    <string name="sound_record">Rekam</string>
+    <string name="sound_stop">Berhenti</string>
+    <string name="sound_import">Impor</string>
+    <string name="sound_recording">Merekam… %1$.1f dtk / 10 dtk</string>
+    <string name="sound_ready">Siap · %1$.1f dtk</string>
+    <string name="sound_empty">Belum ada suara</string>
+    <string name="sound_play">Putar</string>
+    <string name="sound_stop_playback">Hentikan pemutaran</string>
+    <string name="sound_target_pack">Tambahkan ke</string>
+    <string name="sound_change_pack">Pilih paket</string>
+    <string name="sound_target_hint">Stiker ini disimpan di dalam paket animasi ini.</string>
+    <string name="sound_existing_packs">Paket Anda</string>
+    <string name="sound_pack_sticker_count">%1$d stiker</string>
+    <string name="sound_save">Simpan stiker suara</string>
+    <string name="sound_saving">Menyimpan…</string>
+    <string name="sound_processing">Membuat stiker suara Anda…</string>
+    <string name="sound_pack_dialog_title">Pilih paket</string>
+    <string name="sound_new_pack">Paket baru</string>
+    <string name="sound_pack_name">Nama paket</string>
+    <string name="sound_pack_author">Penulis</string>
+    <string name="sound_default_pack_name">Suara saya</string>
+    <string name="sound_default_pack_author">Sticker World</string>
+    <string name="sound_pack_text_invalid">Gunakan 1–64 karakter tanpa &lt; &gt; / \\ : * ? \" |</string>
+    <string name="sound_choose">Pilih</string>
+    <string name="sound_cancel">Batal</string>
+    <string name="sound_accessibility">Stiker suara</string>
+    <string name="sound_artwork_brand">Sticker World</string>
+    <string name="sound_message_record_failed">Tidak dapat mengaktifkan mikrofon.</string>
+    <string name="sound_message_recording_empty">Rekaman kosong. Coba lagi.</string>
+    <string name="sound_message_encode_failed">Tidak dapat mengodekan suara.</string>
+    <string name="sound_message_import_failed">Tidak dapat membaca file audio ini.</string>
+    <string name="sound_message_artwork_failed">Tidak dapat menggambar karya stiker.</string>
+    <string name="sound_message_save_failed">Tidak dapat menyimpan stiker suara.</string>
+    <string name="sound_message_pack_full">Paket ini sudah berisi 30 stiker.</string>
+    <string name="sound_message_mixed">Satu paket tidak boleh mencampur stiker statis dan animasi.</string>
+    <string name="sound_message_mic_denied">Izin mikrofon diperlukan untuk merekam. Anda bisa mengimpor file sebagai gantinya.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_report_action">Détails</string>
+    <string name="error_report_hint">Vous pouvez copier ce journal ou l\'envoyer par e-mail ; cela nous aide à corriger le problème plus vite.</string>
+    <string name="error_report_copy">Copier le journal</string>
+    <string name="error_report_email">Envoyer par e-mail</string>
+    <string name="error_report_close">Fermer</string>
+    <string name="error_report_copied">Journal copié</string>
+    <string name="error_report_copy_failed">Impossible de copier le journal</string>
+    <string name="error_report_no_email">Aucune application de messagerie installée</string>
+    <string name="error_report_email_subject">Rapport d\'erreur - Sticker World</string>
+    <string name="error_report_clip_label">Journal Sticker World</string>
+    <string name="exit_title">Quitter l\'application ?</string>
+    <string name="exit_message">Vos autocollants restent enregistrés sur cet appareil. Une note rapide nous aide à améliorer l\'application.</string>
+    <string name="exit_rate">Noter l\'application</string>
+    <string name="exit_confirm">Quitter</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_report_action">التفاصيل</string>
+    <string name="error_report_hint">يمكنك نسخ هذا السجل أو إرساله إلى بريد الدعم — يساعدنا على إصلاح المشكلة أسرع.</string>
+    <string name="error_report_copy">نسخ السجل</string>
+    <string name="error_report_email">إرسال بالبريد</string>
+    <string name="error_report_close">إغلاق</string>
+    <string name="error_report_copied">تم نسخ السجل</string>
+    <string name="error_report_copy_failed">تعذّر نسخ السجل</string>
+    <string name="error_report_no_email">لا يوجد تطبيق بريد مثبّت</string>
+    <string name="error_report_email_subject">بلاغ خطأ — عالم الملصقات</string>
+    <string name="error_report_clip_label">سجل عالم الملصقات</string>
+    <string name="exit_title">هل تريد الخروج؟</string>
+    <string name="exit_message">ملصقاتك محفوظة على جهازك ولن تفقدها. وتقييمك يساعدنا على جعل التطبيق أفضل.</string>
+    <string name="exit_rate">تقييم التطبيق</string>
+    <string name="exit_confirm">خروج</string>
+</resources>

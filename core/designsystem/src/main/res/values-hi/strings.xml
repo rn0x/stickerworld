@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_report_action">विवरण</string>
+    <string name="error_report_hint">आप यह लॉग कॉपी कर सकते हैं या ईमेल से भेज सकते हैं; इससे हमें समस्या जल्दी ठीक करने में मदद मिलती है।</string>
+    <string name="error_report_copy">लॉग कॉपी करें</string>
+    <string name="error_report_email">ईमेल से भेजें</string>
+    <string name="error_report_close">बंद करें</string>
+    <string name="error_report_copied">लॉग कॉपी हो गया</string>
+    <string name="error_report_copy_failed">लॉग कॉपी नहीं हो सका</string>
+    <string name="error_report_no_email">कोई ईमेल ऐप इंस्टॉल नहीं है</string>
+    <string name="error_report_email_subject">Sticker World त्रुटि रिपोर्ट</string>
+    <string name="error_report_clip_label">Sticker World लॉग</string>
+    <string name="exit_title">ऐप से बाहर निकलें?</string>
+    <string name="exit_message">आपके स्टिकर इस डिवाइस पर सुरक्षित रहेंगे। एक छोटी रेटिंग ऐप को बेहतर बनाने में मदद करती है।</string>
+    <string name="exit_rate">ऐप को रेट करें</string>
+    <string name="exit_confirm">बाहर निकलें</string>
+</resources>

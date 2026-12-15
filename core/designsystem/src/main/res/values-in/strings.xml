@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_report_action">Detail</string>
+    <string name="error_report_hint">Anda dapat menyalin log ini atau mengirimkannya lewat email; ini membantu kami memperbaiki masalah lebih cepat.</string>
+    <string name="error_report_copy">Salin log</string>
+    <string name="error_report_email">Kirim lewat email</string>
+    <string name="error_report_close">Tutup</string>
+    <string name="error_report_copied">Log disalin</string>
+    <string name="error_report_copy_failed">Log tidak dapat disalin</string>
+    <string name="error_report_no_email">Tidak ada aplikasi email terpasang</string>
+    <string name="error_report_email_subject">Laporan kesalahan Sticker World</string>
+    <string name="error_report_clip_label">Log Sticker World</string>
+    <string name="exit_title">Keluar dari aplikasi?</string>
+    <string name="exit_message">Stiker Anda tetap tersimpan di perangkat ini. Penilaian singkat membantu kami membuat aplikasi lebih baik.</string>
+    <string name="exit_rate">Beri nilai aplikasi</string>
+    <string name="exit_confirm">Keluar</string>
+</resources>

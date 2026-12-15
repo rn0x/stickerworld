@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_subtitle">Apariencia, idioma y soporte</string>
+    <string name="settings_appearance">Apariencia</string>
+    <string name="settings_appearance_hint">Elige el aspecto de Sticker World</string>
+    <string name="settings_theme_dark">Oscuro</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_system">Idioma del sistema</string>
+    <string name="settings_language_dialog_title">Idioma de la app</string>
+    <string name="settings_language_dialog_message">Se aplica a toda la app al instante, incluidos los diseños de derecha a izquierda.</string>
+    <string name="settings_language_system_value">Seguir el idioma del teléfono</string>
+    <string name="settings_support">Soporte</string>
+    <string name="settings_email">Correo electrónico</string>
+    <string name="settings_whatsapp">WhatsApp</string>
+    <string name="settings_support_hint">Informa de un error, pide una función o solicita ayuda: un mensaje con la versión de tu app nos ayuda a resolverlo más rápido.</string>
+    <string name="settings_sound_support_title">Sonidos de stickers</string>
+    <string name="settings_sound_support_hint">Los sonidos de pack necesitan WhatsApp 2.26.48.10 o superior. Toca para actualizar, luego elimina y vuelve a añadir el pack.</string>
+    <string name="settings_about_section">Acerca de</string>
+    <string name="settings_about">Acerca de Sticker World</string>
+    <string name="settings_licenses">Licencias de código abierto</string>
+    <string name="settings_version">Versión</string>
+    <string name="settings_footer">Hecho por rn0x</string>
+    <string name="settings_privacy_options">Opciones de privacidad</string>
+    <string name="settings_privacy_options_hint">Cambia tu consentimiento de anuncios cuando quieras.</string>
+</resources>

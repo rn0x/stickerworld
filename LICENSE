@@ -1,0 +1,19 @@
+Copyright (c) 2026 rn0x. All rights reserved.
+
+This repository and its contents (source code, assets, branding, store
+materials, documentation, and the library-data admin/site) are proprietary.
+No permission is granted to copy, modify, distribute, sublicense, publish,
+or sell any part of this project without prior written permission from the
+copyright holder.
+
+Third-party open-source components fetched or referenced by the build keep
+their own licenses:
+- libwebp 1.6.0 (BSD-3-Clause)
+- libopus 1.5.2 (BSD-3-Clause)
+- AndroidX / Kotlin / Compose / Hilt / Room / Coil and other Gradle
+  dependencies (their respective licenses)
+- Google Mobile Ads SDK and User Messaging Platform (Google APIs Terms)
+
+"Sticker World" and its logo are trademarks of the copyright holder.
+WhatsApp is a trademark of Meta Platforms, Inc. This project is not
+affiliated with or endorsed by WhatsApp LLC or Meta Platforms, Inc.

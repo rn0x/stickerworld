@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_subtitle">المظهر واللغة والدعم</string>
+    <string name="settings_appearance">المظهر</string>
+    <string name="settings_appearance_hint">اختر شكل عالم الملصقات</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_system">النظام</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_language_system">لغة النظام</string>
+    <string name="settings_language_dialog_title">لغة التطبيق</string>
+    <string name="settings_language_dialog_message">تُطبّق على التطبيق بالكامل فورًا، بما في ذلك الاتجاه من اليمين إلى اليسار.</string>
+    <string name="settings_language_system_value">اتّباع لغة الهاتف</string>
+    <string name="settings_support">الدعم</string>
+    <string name="settings_email">البريد الإلكتروني</string>
+    <string name="settings_whatsapp">واتساب</string>
+    <string name="settings_support_hint">أبلغ عن خطأ أو اطلب ميزة أو اسأل عن مساعدة — إرفاق إصدار التطبيق يساعدنا على الإصلاح أسرع.</string>
+    <string name="settings_sound_support_title">أصوات الملصقات</string>
+    <string name="settings_sound_support_hint">تحتاج أصوات الحزم إلى واتساب 2.26.48.10 أو أحدث. اضغط للتحديث، ثم أزل الحزمة وأضفها من جديد.</string>
+    <string name="settings_about_section">حول</string>
+    <string name="settings_about">حول عالم الملصقات</string>
+    <string name="settings_licenses">تراخيص المصادر المفتوحة</string>
+    <string name="settings_version">الإصدار</string>
+    <string name="settings_footer">من تطوير rn0x</string>
+    <string name="settings_privacy_options">خيارات الخصوصية</string>
+    <string name="settings_privacy_options_hint">غيّر موافقتك على الإعلانات في أي وقت.</string>
+</resources>

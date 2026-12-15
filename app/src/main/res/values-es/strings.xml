@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sticker World</string>
+    <string name="splash_tagline">Crea stickers con sonido</string>
+    <string name="splash_loading">Preparando tu estudio…</string>
+    <string name="nav_home">Crear</string>
+    <string name="nav_library">Biblioteca</string>
+    <string name="nav_sounds">Sonidos</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="nav_create">Crear</string>
+    <string name="action_back">Atrás</string>
+    <string name="about_title">Acerca de</string>
+    <string name="about_version">Versión %1$s</string>
+    <string name="about_description">Crea packs de stickers de WhatsApp con sonido, totalmente sin conexión. Tus fotos y audios nunca salen de este dispositivo.</string>
+    <string name="about_licenses">Licencias de código abierto</string>
+    <string name="about_trait_offline">Sin conexión</string>
+    <string name="about_trait_sound">Stickers con sonido</string>
+    <string name="about_trait_private">Nada se sube</string>
+    <string name="about_privacy_title">Privacidad</string>
+    <string name="about_privacy_text">Sticker World no sube tus fotos, vídeos ni audios. Todo el procesamiento ocurre en este dispositivo y la app solo usa la red para anuncios.</string>
+    <string name="about_copyright">© 2026 Sticker World</string>
+    <string name="licenses_title">Licencias</string>
+    <string name="licenses_error">No se pudo cargar el texto de las licencias.</string>
+    <string name="import_pack_title">Importar pack de stickers</string>
+    <string name="import_pack_working">Validando el pack…</string>
+    <string name="import_pack_success">Se importó “%1$s” con %2$d stickers.</string>
+    <string name="import_pack_failed">Este archivo no es un .stkpack válido y seguro.</string>
+    <string name="import_pack_open">Abrir biblioteca</string>
+    <string name="import_pack_close">Cerrar</string>
+</resources>

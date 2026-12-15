@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">عالم الملصقات</string>
+    <string name="splash_tagline">اصنع ملصقاتك بصوتك</string>
+    <string name="splash_loading">نُجهّز الاستوديو…</string>
+    <string name="nav_home">إنشاء</string>
+    <string name="nav_library">المكتبة</string>
+    <string name="nav_sounds">الأصوات</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="nav_create">إنشاء</string>
+    <string name="action_back">رجوع</string>
+    <string name="about_title">حول</string>
+    <string name="about_version">الإصدار %1$s</string>
+    <string name="about_description">أنشئ حزم ملصقات واتساب بصوت، دون اتصال بالإنترنت. صورك وصوتك لا يغادران هذا الجهاز.</string>
+    <string name="about_licenses">تراخيص المصادر المفتوحة</string>
+    <string name="about_trait_offline">يعمل دون إنترنت</string>
+    <string name="about_trait_sound">ملصقات بصوت</string>
+    <string name="about_trait_private">لا يُرفع شيء</string>
+    <string name="about_privacy_title">الخصوصية</string>
+    <string name="about_privacy_text">لا يرفع عالم الملصقات صورك أو فيديوهاتك أو صوتك. كل المعالجة تتم على هذا الجهاز، ولا يستخدم التطبيق الشبكة إلا للإعلانات.</string>
+    <string name="about_copyright">© 2026 عالم الملصقات</string>
+    <string name="licenses_title">التراخيص</string>
+    <string name="licenses_error">تعذّر تحميل نص الترخيص.</string>
+    <string name="import_pack_title">استيراد حزمة ملصقات</string>
+    <string name="import_pack_working">جارٍ التحقق من الحزمة…</string>
+    <string name="import_pack_success">تم استيراد «%1$s» مع %2$d ملصقات.</string>
+    <string name="import_pack_failed">هذا الملف ليس ملف .stkpack صالحًا وآمنًا.</string>
+    <string name="import_pack_open">فتح المكتبة</string>
+    <string name="import_pack_close">إغلاق</string>
+</resources>

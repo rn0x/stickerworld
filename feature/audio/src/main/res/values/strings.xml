@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_title">Sound sticker</string>
+    <string name="sound_back">Back</string>
+    <string name="sound_subtitle">Record a voice note or import audio. The sticker shows your pack name, author and the app icon, and plays the sound when tapped in WhatsApp.</string>
+    <string name="sound_record">Record</string>
+    <string name="sound_stop">Stop</string>
+    <string name="sound_import">Import</string>
+    <string name="sound_recording">Recording… %1$.1f s / 10 s</string>
+    <string name="sound_ready">Ready · %1$.1f s</string>
+    <string name="sound_empty">No sound yet</string>
+    <string name="sound_play">Play</string>
+    <string name="sound_stop_playback">Stop playback</string>
+    <string name="sound_target_pack">Add to</string>
+    <string name="sound_change_pack">Choose pack</string>
+    <string name="sound_target_hint">This sticker is saved inside this animated pack.</string>
+    <string name="sound_existing_packs">Your packs</string>
+    <string name="sound_pack_sticker_count">%1$d stickers</string>
+    <string name="sound_save">Save sound sticker</string>
+    <string name="sound_saving">Saving…</string>
+    <string name="sound_processing">Creating your sound sticker…</string>
+    <string name="sound_pack_dialog_title">Choose pack</string>
+    <string name="sound_new_pack">New pack</string>
+    <string name="sound_pack_name">Pack name</string>
+    <string name="sound_pack_author">Author</string>
+    <string name="sound_default_pack_name">My sounds</string>
+    <string name="sound_default_pack_author">Sticker World</string>
+    <string name="sound_pack_text_invalid">Use 1–64 characters without &lt; &gt; / \\ : * ? \" |</string>
+    <string name="sound_choose">Choose</string>
+    <string name="sound_cancel">Cancel</string>
+    <string name="sound_accessibility">Sound sticker</string>
+    <string name="sound_artwork_brand">Sticker World</string>
+    <string name="sound_message_record_failed">Could not start the microphone.</string>
+    <string name="sound_message_recording_empty">The recording is empty. Try again.</string>
+    <string name="sound_message_encode_failed">Could not encode the sound.</string>
+    <string name="sound_message_import_failed">Could not read this audio file.</string>
+    <string name="sound_message_artwork_failed">Could not draw the sticker artwork.</string>
+    <string name="sound_message_save_failed">Could not save the sound sticker.</string>
+    <string name="sound_message_pack_full">This pack already has 30 stickers.</string>
+    <string name="sound_message_mixed">A pack cannot mix static and animated stickers.</string>
+    <string name="sound_message_mic_denied">Microphone permission is needed to record. You can import a file instead.</string>
+</resources>

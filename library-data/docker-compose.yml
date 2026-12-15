@@ -1,0 +1,44 @@
+services:
+  library:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: stickerworld-library-admin:latest
+    container_name: stickerworld-library
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Inside the container the server must listen on all interfaces; the host
+      # port mapping below keeps it reachable only from localhost.
+      HOST: 0.0.0.0
+      PORT: "8090"
+      PUBLIC_DIR: /app/public
+      DATA_DIR: /app/private
+    ports:
+      # Publish on host loopback only. Put Caddy/Cloudflare Tunnel in front.
+      - "127.0.0.1:${PORT:-8090}:8090"
+    volumes:
+      # Catalog, covers, packs and privacy/app-ads files persist on the host.
+      - ./public:/app/public
+      # Audit log and temporary upload/download files.
+      - ./private:/app/private
+    user: "${PUID:-1000}:${PGID:-1000}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 10s
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8090/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

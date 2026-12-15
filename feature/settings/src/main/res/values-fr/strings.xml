@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_subtitle">Apparence, langue et assistance</string>
+    <string name="settings_appearance">Apparence</string>
+    <string name="settings_appearance_hint">Choisissez l\'apparence de Sticker World</string>
+    <string name="settings_theme_dark">Sombre</string>
+    <string name="settings_theme_light">Clair</string>
+    <string name="settings_theme_system">Système</string>
+    <string name="settings_language">Langue</string>
+    <string name="settings_language_system">Langue du système</string>
+    <string name="settings_language_dialog_title">Langue de l\'application</string>
+    <string name="settings_language_dialog_message">S\'applique immédiatement à toute l\'application, y compris aux mises en page de droite à gauche.</string>
+    <string name="settings_language_system_value">Suivre la langue du téléphone</string>
+    <string name="settings_support">Assistance</string>
+    <string name="settings_email">E-mail</string>
+    <string name="settings_whatsapp">WhatsApp</string>
+    <string name="settings_support_hint">Signalez un bug, demandez une fonctionnalité ou de l\'aide — un message avec la version de votre application nous aide à corriger plus vite.</string>
+    <string name="settings_sound_support_title">Sons des stickers</string>
+    <string name="settings_sound_support_hint">Les sons des packs nécessitent WhatsApp 2.26.48.10 ou une version plus récente. Touchez pour mettre à jour, puis supprimez et ajoutez à nouveau le pack.</string>
+    <string name="settings_about_section">À propos</string>
+    <string name="settings_about">À propos de Sticker World</string>
+    <string name="settings_licenses">Licences open source</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_footer">Créé par rn0x</string>
+    <string name="settings_privacy_options">Options de confidentialité</string>
+    <string name="settings_privacy_options_hint">Modifiez votre consentement aux annonces à tout moment.</string>
+</resources>

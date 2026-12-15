@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_title">Sticker sonore</string>
+    <string name="sound_back">Retour</string>
+    <string name="sound_subtitle">Enregistrez un message vocal ou importez un fichier audio. Le sticker affiche le nom de votre pack, l\'auteur et l\'icône de l\'application, et joue le son lorsqu\'on le touche dans WhatsApp.</string>
+    <string name="sound_record">Enregistrer</string>
+    <string name="sound_stop">Arrêter</string>
+    <string name="sound_import">Importer</string>
+    <string name="sound_recording">Enregistrement… %1$.1f s / 10 s</string>
+    <string name="sound_ready">Prêt · %1$.1f s</string>
+    <string name="sound_empty">Aucun son pour le moment</string>
+    <string name="sound_play">Lire</string>
+    <string name="sound_stop_playback">Arrêter la lecture</string>
+    <string name="sound_target_pack">Ajouter à</string>
+    <string name="sound_change_pack">Choisir un pack</string>
+    <string name="sound_target_hint">Ce sticker est enregistré dans ce pack animé.</string>
+    <string name="sound_existing_packs">Vos packs</string>
+    <string name="sound_pack_sticker_count">%1$d stickers</string>
+    <string name="sound_save">Enregistrer le sticker sonore</string>
+    <string name="sound_saving">Enregistrement…</string>
+    <string name="sound_processing">Création de votre sticker sonore…</string>
+    <string name="sound_pack_dialog_title">Choisir un pack</string>
+    <string name="sound_new_pack">Nouveau pack</string>
+    <string name="sound_pack_name">Nom du pack</string>
+    <string name="sound_pack_author">Auteur</string>
+    <string name="sound_default_pack_name">Mes sons</string>
+    <string name="sound_default_pack_author">Sticker World</string>
+    <string name="sound_pack_text_invalid">Utilisez 1 à 64 caractères sans &lt; &gt; / \\ : * ? \" |</string>
+    <string name="sound_choose">Choisir</string>
+    <string name="sound_cancel">Annuler</string>
+    <string name="sound_accessibility">Sticker sonore</string>
+    <string name="sound_artwork_brand">Sticker World</string>
+    <string name="sound_message_record_failed">Impossible de démarrer le microphone.</string>
+    <string name="sound_message_recording_empty">L\'enregistrement est vide. Réessayez.</string>
+    <string name="sound_message_encode_failed">Impossible d\'encoder le son.</string>
+    <string name="sound_message_import_failed">Impossible de lire ce fichier audio.</string>
+    <string name="sound_message_artwork_failed">Impossible de dessiner l\'illustration du sticker.</string>
+    <string name="sound_message_save_failed">Impossible d\'enregistrer le sticker sonore.</string>
+    <string name="sound_message_pack_full">Ce pack contient déjà 30 stickers.</string>
+    <string name="sound_message_mixed">Un pack ne peut pas mélanger des stickers fixes et animés.</string>
+    <string name="sound_message_mic_denied">L\'autorisation du microphone est nécessaire pour enregistrer. Vous pouvez plutôt importer un fichier.</string>
+</resources>
