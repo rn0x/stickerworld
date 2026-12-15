@@ -11,5 +11,6 @@ dependencies {
     api(project(":core:native"))
     api(projects.core.stickerSpec)
     api(projects.core.model)
+    implementation(projects.core.fonts)
     implementation(libs.kotlinx.coroutines.android)
 }

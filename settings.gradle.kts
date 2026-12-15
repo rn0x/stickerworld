@@ -29,6 +29,7 @@ include(
     ":app",
     ":benchmark",
     ":core:common",
+    ":core:fonts",
     ":core:model",
     ":core:designsystem",
     ":core:database",

@@ -11,5 +11,6 @@ interface SoundImporter {
     suspend fun import(
         uri: String,
         maxDurationMs: Int = 10_000,
+        startMs: Int = 0,
     ): AppResult<ImportedSound>
 }

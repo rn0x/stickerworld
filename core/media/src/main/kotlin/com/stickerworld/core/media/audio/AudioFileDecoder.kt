@@ -21,10 +21,12 @@ class AudioFileDecoder(
 ) {
     private val maxSamples = TARGET_SAMPLE_RATE * 10
     private var lastOutputFormat: MediaFormat? = null
+    private var firstOutputPtsUs: Long? = null
 
     fun decodeToPcm(
         uri: Uri,
         maxDurationMs: Int = 10_000,
+        startMs: Int = 0,
     ): ShortArray? {
         val descriptor = contentResolver.openAssetFileDescriptor(uri, "r") ?: return null
         descriptor.use { afd ->
@@ -33,7 +35,8 @@ class AudioFileDecoder(
                 runCatching {
                     extractor.setDataSource(afd.fileDescriptor)
                     lastOutputFormat = null
-                    decodeSelectedTrack(extractor, maxDurationMs)
+                    firstOutputPtsUs = null
+                    decodeSelectedTrack(extractor, maxDurationMs, startMs.coerceAtLeast(0))
                 }.getOrNull()
             } finally {
                 runCatching { extractor.release() }
@@ -44,13 +47,28 @@ class AudioFileDecoder(
     private fun decodeSelectedTrack(
         extractor: MediaExtractor,
         maxDurationMs: Int,
+        startMs: Int,
     ): ShortArray? {
         val track = findAudioTrack(extractor) ?: return null
         extractor.selectTrack(track.index)
-        val pcmBytes = decodePcm(extractor, track.format, track.mime, maxDurationMs) ?: return null
+        if (startMs > 0) {
+            extractor.seekTo(startMs * 1_000L, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
+        }
+        val pcmBytes = decodePcm(extractor, track.format, track.mime, maxDurationMs, startMs) ?: return null
         val pcm = toMono48k(pcmBytes, track.format, lastOutputFormat) ?: return null
+        val startOffsetSamples =
+            if (startMs > 0) {
+                val firstPts = firstOutputPtsUs ?: 0L
+                ((startMs * 1_000L - firstPts).coerceAtLeast(0L) * TARGET_SAMPLE_RATE / 1_000_000L).toInt()
+            } else {
+                0
+            }
+        val drop = startOffsetSamples.coerceIn(0, pcm.size)
+        val remaining = pcm.size - drop
         val budget = maxDurationMs.coerceIn(0, 10_000) * TARGET_SAMPLE_RATE / 1_000
-        return if (pcm.size > budget) pcm.copyOf(budget) else pcm
+        val take = minOf(remaining, budget)
+        if (drop == 0 && take == pcm.size) return pcm
+        return pcm.copyOfRange(drop, drop + take)
     }
 
     private fun findAudioTrack(extractor: MediaExtractor): AudioTrack? {
@@ -69,6 +87,7 @@ class AudioFileDecoder(
         format: MediaFormat,
         mime: String,
         maxDurationMs: Int,
+        startMs: Int,
     ): ByteArray? {
         val codec = runCatching { MediaCodec.createDecoderByType(mime) }.getOrNull() ?: return null
         val output = ByteArrayOutputStream()
@@ -84,7 +103,7 @@ class AudioFileDecoder(
                         inputDone = queueInput(codec, extractor)
                     }
                     val outputIndex = codec.dequeueOutputBuffer(bufferInfo, TIMEOUT_US)
-                    outputDone = drainOutput(codec, outputIndex, bufferInfo, output, maxDurationMs)
+                    outputDone = drainOutput(codec, outputIndex, bufferInfo, output, maxDurationMs, startMs)
                 }
                 output.toByteArray()
             }.getOrNull()
@@ -118,6 +137,7 @@ class AudioFileDecoder(
         bufferInfo: MediaCodec.BufferInfo,
         output: ByteArrayOutputStream,
         maxDurationMs: Int,
+        startMs: Int,
     ): Boolean {
         when (outputIndex) {
             MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
@@ -130,6 +150,7 @@ class AudioFileDecoder(
 
         val buffer = codec.getOutputBuffer(outputIndex)
         if (buffer != null && bufferInfo.size > 0) {
+            if (firstOutputPtsUs == null) firstOutputPtsUs = bufferInfo.presentationTimeUs
             buffer.position(bufferInfo.offset)
             buffer.limit(bufferInfo.offset + bufferInfo.size)
             val chunk = ByteArray(bufferInfo.size)
@@ -139,7 +160,7 @@ class AudioFileDecoder(
         codec.releaseOutputBuffer(outputIndex, false)
 
         val finished = bufferInfo.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0
-        val pastLimit = bufferInfo.presentationTimeUs / 1000 > maxDurationMs + 1_000
+        val pastLimit = bufferInfo.presentationTimeUs / 1000 > startMs + maxDurationMs + 1_000
         return finished || pastLimit
     }
 

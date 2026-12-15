@@ -4,5 +4,6 @@ plugins {
 
 dependencies {
     api(projects.core.model)
+    api(projects.core.stickerSpec)
     implementation(libs.kotlinx.coroutines.core)
 }

@@ -12,4 +12,5 @@ dependencies {
     api(libs.compose.material3)
     implementation(projects.core.common)
     implementation(projects.core.model)
+    api(projects.core.fonts)
 }

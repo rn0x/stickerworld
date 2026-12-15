@@ -26,12 +26,13 @@ class SoundImporterImpl
         override suspend fun import(
             uri: String,
             maxDurationMs: Int,
+            startMs: Int,
         ): AppResult<ImportedSound> =
             withContext(ioDispatcher) {
                 runCatching {
                     val decoder = AudioFileDecoder(context.contentResolver)
                     val pcm =
-                        decoder.decodeToPcm(Uri.parse(uri), maxDurationMs)
+                        decoder.decodeToPcm(Uri.parse(uri), maxDurationMs, startMs)
                             ?: error("This audio file cannot be decoded")
                     val ogg =
                         StickerSoundEncoder.encode(pcm)

@@ -1,14 +1,17 @@
 package com.stickerworld.feature.editor
 
+import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.Paint
+import android.graphics.RectF
+import android.media.MediaMetadataRetriever
 import android.net.Uri
+import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -20,6 +23,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -31,15 +35,17 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.LibraryMusic
 import androidx.compose.material.icons.outlined.Mic
+import androidx.compose.material.icons.outlined.Pause
+import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.Stop
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -47,6 +53,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -60,8 +67,8 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -71,17 +78,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -91,20 +101,33 @@ import com.stickerworld.core.designsystem.error.ErrorReportDialog
 import com.stickerworld.core.designsystem.error.causeOrNull
 import com.stickerworld.core.designsystem.error.collectErrorReport
 import com.stickerworld.core.designsystem.error.describe
+import com.stickerworld.core.media.StickerCompositor
 import com.stickerworld.core.media.video.GifFrameExtractor
 import com.stickerworld.core.media.video.VideoFrameExtractor
+import com.stickerworld.core.model.FitMode
+import com.stickerworld.core.model.StickerFont
 import com.stickerworld.core.model.StickerTransform
+import com.stickerworld.core.model.TextLayer
 import com.stickerworld.domain.AnimatedSource
 import com.stickerworld.domain.AnimatedStickerBuilder
+import com.stickerworld.domain.AnimatedTrim
 import com.stickerworld.domain.PackSummary
 import com.stickerworld.domain.PackText
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import kotlin.math.max
 import androidx.compose.foundation.Canvas as ComposeCanvas
 import com.stickerworld.core.designsystem.R as DesignR
 
-@Suppress("LongMethod", "LongParameterList", "CyclomaticComplexMethod")
+private const val PREVIEW_FRAME_DELAY_MS = 110L
+private const val MAX_TEXT_PREVIEW_SIZE = 512
+private const val CANVAS_SPACE = 512f
+private const val MAX_USER_SCALE = 6f
+private const val MIN_USER_SCALE = 1f
+
+@Suppress("LongMethod", "CyclomaticComplexMethod", "LongParameterList")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EditorScreen(
@@ -115,29 +138,42 @@ fun EditorScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val layoutDirection = LocalLayoutDirection.current
     val snackbarHostState = remember { SnackbarHostState() }
+    val animated = viewModel.mediaType != EditorViewModel.MEDIA_TYPE_IMAGE
 
-    BackHandler(enabled = state.busy && viewModel.mediaType != EditorViewModel.MEDIA_TYPE_IMAGE) {
+    BackHandler(enabled = state.busy && animated) {
         viewModel.cancelAnimatedSave()
     }
 
-    val sourceBitmap by produceState<Bitmap?>(initialValue = null, viewModel.imageUri) {
+    val imageBitmap by produceState<Bitmap?>(initialValue = null, viewModel.imageUri, viewModel.mediaType) {
         value =
-            withContext(Dispatchers.IO) {
-                when (viewModel.mediaType) {
-                    EditorViewModel.MEDIA_TYPE_VIDEO ->
-                        VideoFrameExtractor(context, Uri.parse(viewModel.imageUri)).use { it.firstFrame() }
-                    EditorViewModel.MEDIA_TYPE_GIF ->
-                        GifFrameExtractor(context, Uri.parse(viewModel.imageUri)).use { it.firstFrame() }
-                    else -> decodeBitmap(context, Uri.parse(viewModel.imageUri))
+            if (viewModel.mediaType == EditorViewModel.MEDIA_TYPE_IMAGE) {
+                withContext(Dispatchers.IO) {
+                    runCatching { decodeBitmap(context, Uri.parse(viewModel.imageUri)) }
+                        .onFailure { error -> android.util.Log.w("EditorScreen", "decode failed", error) }
+                        .getOrNull()
                 }
+            } else {
+                null
             }
     }
 
-    var userScale by rememberSaveable { mutableFloatStateOf(1f) }
-    var offsetX by rememberSaveable { mutableFloatStateOf(0f) }
-    var offsetY by rememberSaveable { mutableFloatStateOf(0f) }
+    var userScale by rememberSaveable { mutableStateOf(1f) }
+    var offsetX by rememberSaveable { mutableStateOf(0f) }
+    var offsetY by rememberSaveable { mutableStateOf(0f) }
+    var fitModeName by rememberSaveable { mutableStateOf(FitMode.FIT.name) }
+    val fitMode = remember(fitModeName) { runCatching { FitMode.valueOf(fitModeName) }.getOrDefault(FitMode.FIT) }
     var boxSizePx by remember { mutableIntStateOf(1) }
+    var layers by rememberSaveable(stateSaver = TextLayersSaver) { mutableStateOf(emptyList<TextLayer>()) }
+    var selectedLayerId by rememberSaveable { mutableStateOf<String?>(null) }
+    var trimStartMs by rememberSaveable { mutableLongStateOf(0L) }
+    var trimEndMs by rememberSaveable { mutableLongStateOf(0L) }
+    var clipDurationMs by remember { mutableLongStateOf(0L) }
+    var playing by remember { mutableStateOf(false) }
+    var previewFrame by remember { mutableStateOf<Bitmap?>(null) }
+    var previewBitmap by remember { mutableStateOf<Bitmap?>(null) }
+    var layerBounds by remember { mutableStateOf<Map<String, RectF>>(emptyMap()) }
     var showPackPicker by remember { mutableStateOf(false) }
     var reportTitle by remember { mutableStateOf<String?>(null) }
     var reportLog by remember { mutableStateOf("") }
@@ -185,27 +221,147 @@ fun EditorScreen(
         )
     }
 
-    val wantsAnimated = viewModel.mediaType != EditorViewModel.MEDIA_TYPE_IMAGE
+    LaunchedEffect(viewModel.imageUri, viewModel.mediaType) {
+        if (animated) {
+            val duration =
+                withContext(
+                    Dispatchers.IO,
+                ) { probeDurationMs(context, Uri.parse(viewModel.imageUri), viewModel.mediaType) }
+            clipDurationMs = duration.coerceAtLeast(0L)
+            if (clipDurationMs > 0L) {
+                val maxEnd = clipDurationMs.coerceAtMost(TrimLimits.MAX_SPAN_MS)
+                if (trimEndMs <= trimStartMs || trimEndMs > clipDurationMs) {
+                    trimStartMs = 0L
+                    trimEndMs = maxEnd
+                }
+            }
+        }
+    }
+
+    LaunchedEffect(imageBitmap, animated, trimStartMs, trimEndMs, playing, viewModel.imageUri, viewModel.mediaType) {
+        if (!animated) {
+            previewFrame = imageBitmap
+            if (imageBitmap == null) return@LaunchedEffect
+            return@LaunchedEffect
+        }
+        if (playing) return@LaunchedEffect
+        val uri = Uri.parse(viewModel.imageUri)
+        previewFrame =
+            withContext(Dispatchers.IO) {
+                extractPreviewFrame(context, uri, viewModel.mediaType, trimStartMs, MAX_TEXT_PREVIEW_SIZE)
+            }
+    }
+
+    LaunchedEffect(playing, trimStartMs, trimEndMs, clipDurationMs, viewModel.imageUri, viewModel.mediaType) {
+        if (!playing || !animated) return@LaunchedEffect
+        val uri = Uri.parse(viewModel.imageUri)
+        val startMs = trimStartMs.coerceAtLeast(0L)
+        val endMs = (if (trimEndMs > trimStartMs) trimEndMs else clipDurationMs).coerceAtLeast(startMs + 1L)
+        val span = (endMs - startMs).coerceAtLeast(1L)
+        val gif =
+            if (viewModel.mediaType == EditorViewModel.MEDIA_TYPE_GIF) {
+                withContext(Dispatchers.IO) { runCatching { GifFrameExtractor(context, uri) }.getOrNull() }
+            } else {
+                null
+            }
+        val video =
+            if (viewModel.mediaType == EditorViewModel.MEDIA_TYPE_VIDEO) {
+                withContext(Dispatchers.IO) { runCatching { VideoFrameExtractor(context, uri) }.getOrNull() }
+            } else {
+                null
+            }
+        if (gif == null && video == null) {
+            playing = false
+            return@LaunchedEffect
+        }
+        try {
+            val origin = SystemClock.elapsedRealtime()
+            while (isActive && playing) {
+                val elapsed = (SystemClock.elapsedRealtime() - origin) % span
+                val position = startMs + elapsed
+                val frame =
+                    withContext(Dispatchers.IO) {
+                        runCatching {
+                            video?.previewFrameAt(position, MAX_TEXT_PREVIEW_SIZE)
+                                ?: gif?.frameAt(position)
+                        }.getOrNull()
+                    }
+                if (frame != null) previewFrame = frame
+                delay(PREVIEW_FRAME_DELAY_MS)
+            }
+        } finally {
+            withContext(Dispatchers.IO) {
+                runCatching { video?.close() }
+                runCatching { gif?.close() }
+            }
+        }
+    }
+
+    val transform =
+        remember(userScale, offsetX, offsetY, boxSizePx, fitMode) {
+            StickerTransform(
+                userScale = userScale,
+                offsetX = offsetX,
+                offsetY = offsetY,
+                displaySizePx = boxSizePx,
+                fitMode = fitMode,
+            )
+        }
+    LaunchedEffect(previewFrame, transform, layers) {
+        val frame = previewFrame ?: return@LaunchedEffect
+        val resources = context.resources
+        val result =
+            runCatching {
+                withContext(Dispatchers.Default) {
+                    val bounds = LinkedHashMap<String, RectF>()
+                    val bitmapped = StickerCompositor.render(resources, frame, transform, layers, bounds)
+                    bitmapped to bounds
+                }
+            }.onFailure { error -> android.util.Log.w("EditorScreen", "preview composite failed", error) }
+        val pair = result.getOrNull() ?: return@LaunchedEffect
+        previewBitmap = pair.first
+        layerBounds = pair.second
+    }
+
+    fun updateLayer(updated: TextLayer) {
+        layers = layers.map { if (it.id == updated.id) updated else it }
+    }
+
+    val wantsAnimated = animated
     val targetPack = state.targetPack
     val compatiblePacks = state.packs.filter { it.stickerCount == 0 || it.animated == wantsAnimated }
     var showTypeMismatch by remember { mutableStateOf(false) }
+
+    val sourceReady =
+        if (viewModel.mediaType == EditorViewModel.MEDIA_TYPE_IMAGE) {
+            imageBitmap != null
+        } else {
+            true
+        }
 
     fun saveTo(
         packId: String?,
         newPackName: String,
         newPackPublisher: String,
     ) {
-        val bitmap = sourceBitmap ?: return
+        if (!sourceReady) return
         if (viewModel.mediaType == EditorViewModel.MEDIA_TYPE_IMAGE) {
-            val sticker =
-                renderSticker(
-                    source = bitmap,
-                    displaySizePx = boxSizePx,
-                    userScale = userScale,
-                    offset = Offset(offsetX, offsetY),
-                )
-            viewModel.saveSticker(sticker, packId, newPackName, newPackPublisher)
+            val bitmap = imageBitmap ?: return
+            viewModel.saveSticker(
+                bitmap = bitmap,
+                transform = transform,
+                layers = layers,
+                packId = packId,
+                newPackName = newPackName,
+                newPackPublisher = newPackPublisher,
+            )
         } else {
+            val trim =
+                if (trimEndMs > trimStartMs) {
+                    AnimatedTrim.of(trimStartMs, trimEndMs)
+                } else {
+                    AnimatedTrim()
+                }
             viewModel.saveAnimatedSticker(
                 uri = viewModel.imageUri,
                 source =
@@ -214,13 +370,9 @@ fun EditorScreen(
                     } else {
                         AnimatedSource.GIF
                     },
-                transform =
-                    StickerTransform(
-                        userScale = userScale,
-                        offsetX = offsetX,
-                        offsetY = offsetY,
-                        displaySizePx = boxSizePx,
-                    ),
+                transform = transform,
+                trim = trim,
+                layers = layers,
                 packId = packId,
                 newPackName = newPackName,
                 newPackPublisher = newPackPublisher,
@@ -228,8 +380,12 @@ fun EditorScreen(
         }
     }
 
+    val selectedLayer = layers.firstOrNull { it.id == selectedLayerId }
+    val defaultText = stringResource(R.string.editor_text_default)
+    val defaultFont = if (layoutDirection == LayoutDirection.Rtl) StickerFont.ARABIC_PLEX else StickerFont.LATIN_INTER
+
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.imePadding(),
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.editor_title)) },
@@ -262,7 +418,7 @@ fun EditorScreen(
                     }
                 },
                 enabled =
-                    sourceBitmap != null &&
+                    sourceReady &&
                         !state.busy &&
                         (viewModel.initialPackId == null || targetPack != null),
                 modifier =
@@ -273,21 +429,182 @@ fun EditorScreen(
             )
         },
     ) { innerPadding ->
-        Box(modifier = Modifier.padding(innerPadding)) {
-            EditorBody(
-                bitmap = sourceBitmap,
-                state = state,
-                animated = wantsAnimated,
-                userScale = userScale,
-                offset = Offset(offsetX, offsetY),
-                onTransform = { scale, offset ->
-                    userScale = scale
-                    offsetX = offset.x
-                    offsetY = offset.y
-                },
-                onSizeChanged = { boxSizePx = it },
-                onEmojiSelect = viewModel::selectEmoji,
-            )
+        Box(modifier = Modifier.padding(innerPadding).fillMaxSize()) {
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                StickerCanvas(
+                    bitmap = previewBitmap,
+                    selectedBounds = selectedLayerId?.let { layerBounds[it] },
+                    onSizeChanged = { boxSizePx = it },
+                    onTap = { position ->
+                        if (boxSizePx > 1) {
+                            val x = position.x / boxSizePx * CANVAS_SPACE
+                            val y = position.y / boxSizePx * CANVAS_SPACE
+                            val hit =
+                                layers.lastOrNull { layer ->
+                                    layerBounds[layer.id]?.contains(x, y) == true
+                                }
+                            selectedLayerId = hit?.id
+                        }
+                    },
+                    onGesture = { centroid, pan, zoom, rotation ->
+                        if (boxSizePx > 1) {
+                            val x = centroid.x / boxSizePx * CANVAS_SPACE
+                            val y = centroid.y / boxSizePx * CANVAS_SPACE
+                            val hit =
+                                layers.lastOrNull { layer ->
+                                    layer.id == selectedLayerId && layerBounds[layer.id]?.contains(x, y) == true
+                                } ?: layers.lastOrNull { layer ->
+                                    layerBounds[layer.id]?.contains(x, y) == true
+                                }
+                            if (hit != null) {
+                                selectedLayerId = hit.id
+                                val updated =
+                                    hit.copy(
+                                        centerX = (hit.centerX + pan.x / boxSizePx).coerceIn(0f, 1f),
+                                        centerY = (hit.centerY + pan.y / boxSizePx).coerceIn(0f, 1f),
+                                        size = (hit.size * zoom).coerceIn(TextLayer.MIN_SIZE, TextLayer.MAX_SIZE),
+                                        rotation = (hit.rotation + rotation).coerceIn(-180f, 180f),
+                                    )
+                                updateLayer(updated)
+                            } else {
+                                val newScale = (userScale * zoom).coerceIn(MIN_USER_SCALE, MAX_USER_SCALE)
+                                val scaleChange = newScale / userScale
+                                val center = Offset(boxSizePx / 2f, boxSizePx / 2f)
+                                val currentOffset = Offset(offsetX, offsetY)
+                                var newOffset =
+                                    currentOffset + pan + (centroid - center - currentOffset) * (1f - scaleChange)
+                                val maxX = max(0f, (newScale - 1f) * boxSizePx / 2f)
+                                val maxY = max(0f, (newScale - 1f) * boxSizePx / 2f)
+                                newOffset =
+                                    Offset(
+                                        newOffset.x.coerceIn(-maxX, maxX),
+                                        newOffset.y.coerceIn(-maxY, maxY),
+                                    )
+                                userScale = newScale
+                                offsetX = newOffset.x
+                                offsetY = newOffset.y
+                            }
+                        }
+                    },
+                )
+
+                Spacer(Modifier.height(10.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (animated) {
+                        OutlinedButton(
+                            onClick = { playing = !playing },
+                            modifier = Modifier,
+                        ) {
+                            Icon(
+                                imageVector = if (playing) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Spacer(Modifier.width(4.dp))
+                            Text(stringResource(if (playing) R.string.editor_pause else R.string.editor_play))
+                        }
+                    }
+                    FilterChip(
+                        selected = fitMode == FitMode.FIT,
+                        onClick = {
+                            fitModeName = FitMode.FIT.name
+                            userScale = 1f
+                            offsetX = 0f
+                            offsetY = 0f
+                        },
+                        label = { Text(stringResource(R.string.editor_fit_whole)) },
+                    )
+                    FilterChip(
+                        selected = fitMode == FitMode.FILL,
+                        onClick = {
+                            fitModeName = FitMode.FILL.name
+                            userScale = 1f
+                            offsetX = 0f
+                            offsetY = 0f
+                        },
+                        label = { Text(stringResource(R.string.editor_fit_fill)) },
+                    )
+                }
+                Text(
+                    text = stringResource(R.string.editor_fit_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+                )
+
+                if (animated) {
+                    Spacer(Modifier.height(10.dp))
+                    if (clipDurationMs > 0L) {
+                        TrimPanel(
+                            durationMs = clipDurationMs,
+                            startMs = trimStartMs,
+                            endMs = trimEndMs,
+                            onRangeChange = { newStart, newEnd ->
+                                val range =
+                                    TrimLimits.constrain(
+                                        oldStartMs = trimStartMs,
+                                        oldEndMs = trimEndMs,
+                                        newStartMs = newStart,
+                                        newEndMs = newEnd,
+                                        durationMs = clipDurationMs,
+                                    )
+                                trimStartMs = range.first
+                                trimEndMs = range.last
+                                playing = false
+                            },
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    ClipLimitHint()
+                }
+
+                Spacer(Modifier.height(12.dp))
+                TextLayersBar(
+                    layers = layers,
+                    selectedLayerId = selectedLayerId,
+                    defaultText = defaultText,
+                    defaultFont = defaultFont,
+                    onSelect = { selectedLayerId = it },
+                    onAdd = { layer ->
+                        if (layers.size < TextLayer.MAX_LAYERS) {
+                            layers = layers + layer
+                        }
+                    },
+                )
+                if (selectedLayer != null) {
+                    Spacer(Modifier.height(8.dp))
+                    TextLayerEditor(
+                        layer = selectedLayer,
+                        onUpdate = ::updateLayer,
+                        onDelete = {
+                            layers = layers.filterNot { it.id == selectedLayer.id }
+                            selectedLayerId = null
+                        },
+                    )
+                } else if (layers.isNotEmpty()) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(R.string.editor_text_select_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+
+                Spacer(Modifier.height(14.dp))
+                EmojiRow(selected = state.emoji, onSelect = viewModel::selectEmoji)
+                Spacer(Modifier.height(16.dp))
+            }
         }
     }
 
@@ -330,50 +647,61 @@ fun EditorScreen(
     if (state.busy) {
         ProcessingOverlay(
             progress = state.progress,
-            onCancel =
-                if (viewModel.mediaType == EditorViewModel.MEDIA_TYPE_IMAGE) {
-                    null
-                } else {
-                    viewModel::cancelAnimatedSave
-                },
+            onCancel = if (animated) viewModel::cancelAnimatedSave else null,
         )
     }
 }
 
-@Suppress("LongParameterList") // Mirrors the editor state passed down to the canvas.
 @Composable
-private fun EditorBody(
-    bitmap: Bitmap?,
-    state: EditorUiState,
-    animated: Boolean,
-    userScale: Float,
-    offset: Offset,
-    onTransform: (Float, Offset) -> Unit,
-    onSizeChanged: (Int) -> Unit,
-    onEmojiSelect: (String) -> Unit,
+private fun TrimPanel(
+    durationMs: Long,
+    startMs: Long,
+    endMs: Long,
+    onRangeChange: (Long, Long) -> Unit,
 ) {
-    Column(
-        modifier =
-            Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
-        StickerCanvas(
-            bitmap = bitmap,
-            userScale = userScale,
-            offset = offset,
-            onTransform = onTransform,
-            onSizeChanged = onSizeChanged,
-        )
-        if (animated) {
-            Spacer(Modifier.height(12.dp))
-            ClipLimitHint()
+        Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = Icons.Outlined.Timer,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    text = stringResource(R.string.editor_trim_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    text = stringResource(R.string.editor_trim_length, (endMs - startMs) / 1000f),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            RangeSlider(
+                value = startMs.toFloat()..endMs.coerceAtLeast(startMs).toFloat(),
+                onValueChange = { range ->
+                    onRangeChange(range.start.toLong().coerceAtLeast(0L), range.endInclusive.toLong().coerceAtLeast(0L))
+                },
+                valueRange = 0f..durationMs.coerceAtLeast(1L).toFloat(),
+            )
+            Text(
+                text = stringResource(R.string.editor_trim_range, startMs / 1000f, endMs / 1000f),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = stringResource(R.string.editor_trim_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
-        Spacer(Modifier.height(14.dp))
-        EmojiRow(selected = state.emoji, onSelect = onEmojiSelect)
-        Spacer(Modifier.height(16.dp))
     }
 }
 
@@ -407,16 +735,18 @@ private fun ClipLimitHint() {
     }
 }
 
+@Suppress("LongParameterList")
 @Composable
 private fun StickerCanvas(
     bitmap: Bitmap?,
-    userScale: Float,
-    offset: Offset,
-    onTransform: (Float, Offset) -> Unit,
+    selectedBounds: RectF?,
     onSizeChanged: (Int) -> Unit,
+    onTap: (Offset) -> Unit,
+    onGesture: (centroid: Offset, pan: Offset, zoom: Float, rotation: Float) -> Unit,
 ) {
-    val currentScale by rememberUpdatedState(userScale)
-    val currentOffset by rememberUpdatedState(offset)
+    val currentOnTap by rememberUpdatedState(onTap)
+    val currentOnGesture by rememberUpdatedState(onGesture)
+    val primary = MaterialTheme.colorScheme.primary
 
     Box(
         modifier =
@@ -426,21 +756,11 @@ private fun StickerCanvas(
                 .clip(RoundedCornerShape(24.dp))
                 .onSizeChanged { onSizeChanged(it.width) }
                 .pointerInput(Unit) {
-                    detectTransformGestures { centroid, pan, zoom, _ ->
-                        val newScale = (currentScale * zoom).coerceIn(1f, 6f)
-                        val scaleChange = newScale / currentScale
-                        val center = Offset(size.width / 2f, size.height / 2f)
-                        var newOffset =
-                            currentOffset + pan +
-                                (centroid - center - currentOffset) * (1f - scaleChange)
-                        val maxX = (newScale - 1f) * size.width / 2f
-                        val maxY = (newScale - 1f) * size.height / 2f
-                        newOffset =
-                            Offset(
-                                newOffset.x.coerceIn(-maxX, maxX),
-                                newOffset.y.coerceIn(-maxY, maxY),
-                            )
-                        onTransform(newScale, newOffset)
+                    detectTapGestures { position -> currentOnTap(position) }
+                }
+                .pointerInput(Unit) {
+                    detectTransformGestures { centroid, pan, zoom, rotation ->
+                        currentOnGesture(centroid, pan, zoom, rotation)
                     }
                 },
         contentAlignment = Alignment.Center,
@@ -452,17 +772,27 @@ private fun StickerCanvas(
             Image(
                 bitmap = bitmap.asImageBitmap(),
                 contentDescription = null,
-                modifier =
-                    Modifier
-                        .fillMaxSize()
-                        .graphicsLayer {
-                            scaleX = userScale
-                            scaleY = userScale
-                            translationX = offset.x
-                            translationY = offset.y
-                        },
-                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Fit,
             )
+        }
+        if (selectedBounds != null) {
+            ComposeCanvas(modifier = Modifier.fillMaxSize()) {
+                val scale = size.width / CANVAS_SPACE
+                val topLeft = Offset(selectedBounds.left * scale, selectedBounds.top * scale)
+                val boxSize =
+                    Size(
+                        (selectedBounds.width() * scale).coerceAtLeast(1f),
+                        (selectedBounds.height() * scale).coerceAtLeast(1f),
+                    )
+                drawRoundRect(
+                    color = primary,
+                    topLeft = topLeft,
+                    size = boxSize,
+                    cornerRadius = CornerRadius(10.dp.toPx()),
+                    style = Stroke(width = 2.dp.toPx()),
+                )
+            }
         }
     }
 }
@@ -581,46 +911,6 @@ private fun EmojiRow(
             ) {
                 Text(text = emoji, fontSize = 22.sp)
             }
-        }
-    }
-}
-
-@Suppress("UnusedPrivateMember") // Reused by the upcoming dedicated sound-sticker flow.
-@Composable
-private fun SoundRow(
-    durationMs: Long,
-    hasSound: Boolean,
-    onOpen: () -> Unit,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            imageVector = Icons.Outlined.GraphicEq,
-            contentDescription = null,
-            tint = if (hasSound) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.width(10.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = stringResource(R.string.editor_sound_label),
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            Text(
-                text =
-                    if (hasSound) {
-                        stringResource(R.string.editor_sound_attached, durationMs / 1000f)
-                    } else {
-                        stringResource(R.string.editor_sound_none)
-                    },
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        TextButton(onClick = onOpen) {
-            Text(stringResource(R.string.editor_manage_sound))
         }
     }
 }
@@ -754,7 +1044,7 @@ private fun PackOption(
     }
 }
 
-@Suppress("UnusedPrivateMember") // Reused by the upcoming dedicated sound-sticker flow.
+@Suppress("unused") // Kept for the dedicated sound-sticker flow.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SoundSheet(
@@ -888,34 +1178,40 @@ private fun EditorMessage.isReportable(): Boolean =
 
 private fun PackSummary.accepts(animatedSticker: Boolean): Boolean = stickerCount == 0 || animated == animatedSticker
 
-private fun renderSticker(
-    source: Bitmap,
-    displaySizePx: Int,
-    userScale: Float,
-    offset: Offset,
-): Bitmap {
-    val output =
-        Bitmap.createBitmap(
-            EditorViewModel.STICKER_SIZE,
-            EditorViewModel.STICKER_SIZE,
-            Bitmap.Config.ARGB_8888,
-        )
-    val canvas = Canvas(output)
-    val target = EditorViewModel.STICKER_SIZE.toFloat()
-    val factor = target / max(1, displaySizePx)
-    val baseScale = max(target / source.width, target / source.height)
-    val totalScale = baseScale * userScale
-    val drawX = (target - source.width * totalScale) / 2f + offset.x * factor
-    val drawY = (target - source.height * totalScale) / 2f + offset.y * factor
-    canvas.save()
-    canvas.translate(drawX, drawY)
-    canvas.scale(totalScale, totalScale)
-    canvas.drawBitmap(
-        source,
-        0f,
-        0f,
-        Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG),
-    )
-    canvas.restore()
-    return output
+@Suppress("TooGenericExceptionCaught")
+private fun probeDurationMs(
+    context: Context,
+    uri: Uri,
+    mediaType: String,
+): Long {
+    if (mediaType == EditorViewModel.MEDIA_TYPE_GIF) {
+        return runCatching { GifFrameExtractor(context, uri).use { it.durationMs() } }.getOrDefault(0L)
+    }
+    val retriever = MediaMetadataRetriever()
+    return try {
+        retriever.setDataSource(context, uri)
+        retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
+    } catch (error: Exception) {
+        android.util.Log.w("EditorScreen", "duration probe failed", error)
+        0L
+    } finally {
+        runCatching { retriever.release() }
+    }
 }
+
+private fun extractPreviewFrame(
+    context: Context,
+    uri: Uri,
+    mediaType: String,
+    positionMs: Long,
+    maxSize: Int,
+): Bitmap? =
+    runCatching {
+        when (mediaType) {
+            EditorViewModel.MEDIA_TYPE_VIDEO ->
+                VideoFrameExtractor(context, uri).use { it.previewFrameAt(positionMs, maxSize) }
+            EditorViewModel.MEDIA_TYPE_GIF ->
+                GifFrameExtractor(context, uri).use { it.frameAt(positionMs) }
+            else -> decodeBitmap(context, uri)
+        }
+    }.getOrNull()

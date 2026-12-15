@@ -42,6 +42,12 @@ private val licenseAssets =
     listOf(
         "Inter" to "licenses/OFL-Inter.txt",
         "IBM Plex Sans Arabic" to "licenses/OFL-IBM-Plex.txt",
+        "Tajawal" to "licenses/OFL-Tajawal.txt",
+        "Amiri" to "licenses/OFL-Amiri.txt",
+        "Lalezar" to "licenses/OFL-Lalezar.txt",
+        "Poppins" to "licenses/OFL-Poppins.txt",
+        "Bebas Neue" to "licenses/OFL-BebasNeue.txt",
+        "Lobster" to "licenses/OFL-Lobster.txt",
     )
 
 @OptIn(ExperimentalMaterial3Api::class)

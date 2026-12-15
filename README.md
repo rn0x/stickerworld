@@ -16,7 +16,8 @@
 - **ملصقات ثابتة ومتحركة:** WebP ‏512×512 ضمن حدود واتساب (≤100KB ثابت، ≤500KB متحرك، ≤10 ثوانٍ).
 - **صوت للملصق:** تسجيل مباشر أو استيراد صوت وتحويله إلى **Opus/Ogg** (48kHz mono 32kbps)، متوافق مع WhatsApp 2.26.48+.
 - **فيديو وGIF:** قص المدة، اختيار الإطارات، وتحويلها إلى ملصق متحرك.
-- **محرر مدمج:** قص/تكبير بإصبعين، إزالة خلفية للصور، نصوص فوق الملصق، معاينة شفافة، تراجع/إعادة.
+- **محرر مدمج:** قص الفيديو/GIF حتى 10 ثوانٍ، إطار «كامل» أو «ملء» مع قص/تكبير بإصبعين، إزالة خلفية للصور، طبقات نص متعددة (حتى 12) بـ8 خطوط عربية/إنجليزية وRTL/LTR وحدود وظل وخلفية وتدوير، معاينة متحركة مطابقة تمامًا للملصق النهائي.
+- **جودة ترميز أعلى:** مسار فك فيديو بتصحيح ألوان BT.601/709/2020 واحترام التدوير وcrop، ومخطط ترميز يحافظ على الجودة أولًا ثم معدل الإطارات ثم المدة (بدل خفض الجودة إلى الصفر).
 - **مكتبة عامة عن بُعد:** حزم متنوعة (مضحكة، نصوص، إسلامية، رومانسية، غير ذلك) تُحمَّل من `https://stickerworld.i8x.net` مع:
   - حفظ الكتالوج والأغلفة محليًا للعمل **بدون إنترنت**.
   - تنزيل مُجزَّأ (4 أجزاء متوازية عبر HTTP Range)، **إيقاف مؤقت/استئناف/إلغاء**، نسبة تقدم وحجم متبقٍ.
@@ -112,7 +113,7 @@ scripts/              bootstrap, build, checks, preflight-release, verify-pack..
 
 ## 📦 الإنتاج وGoogle Play
 
-- **إصدار التطبيق:** `com.rn0x.stickerworld` — `versionCode 1` / `versionName 1.0.0`.
+- **إصدار التطبيق:** `com.rn0x.stickerworld` — `versionCode 2` / `versionName 1.1.0`.
 - **المفتاح:** مفتاح الرفع خارج المستودع في `%USERPROFILE%\.stickerworld-keys\` ويُقرأ عبر `keystore.properties` أو متغير `STICKERWORLD_KEYSTORE` (لا يُرفع أبدًا إلى Git).
 - **بناء AAB مع كل الفحوصات:**
 
@@ -123,9 +124,9 @@ scripts/              bootstrap, build, checks, preflight-release, verify-pack..
 يفحص: `applicationId`، الإصدار، مفتاح الرفع، معرّفات AdMob الحقيقية، توقيع الحزمة (`jarsigner`)، محاذاة 16KB لكل مكتبات `.so` عبر `llvm-readelf`، ثم ينسخ الناتج إلى:
 
 ```
-release\1.0.0-1\stickerworld-1.0.0-1.aab
-release\1.0.0-1\mapping.txt
-release\1.0.0-1\sha256.txt
+release\1.1.0-2\stickerworld-1.1.0-2.aab
+release\1.1.0-2\mapping.txt
+release\1.1.0-2\sha256.txt
 ```
 
 - **خطوات Play Console وقائمة التحقق:** [`docs/06-release.md`](docs/06-release.md) و[`docs/store-listing.md`](docs/store-listing.md) و[`privacy-policy/README.md`](privacy-policy/README.md) (Data safety + نص الإعلان).

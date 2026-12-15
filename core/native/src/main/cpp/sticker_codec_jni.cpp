@@ -100,39 +100,56 @@ Java_com_stickerworld_core_nativecodec_NativeCodec_encodeStaticWebp(
         return nullptr;
     }
 
-    uint8_t* output = nullptr;
-    size_t size;
-    if (lossless == JNI_TRUE) {
-        size = WebPEncodeLosslessRGBA(
-            static_cast<const uint8_t*>(pixels),
-            static_cast<int>(info.width),
-            static_cast<int>(info.height),
-            static_cast<int>(info.stride),
-            &output
-        );
-    } else {
-        const int clamped_quality = std::clamp(static_cast<int>(quality), 0, 100);
-        size = WebPEncodeRGBA(
-            static_cast<const uint8_t*>(pixels),
-            static_cast<int>(info.width),
-            static_cast<int>(info.height),
-            static_cast<int>(info.stride),
-            static_cast<float>(clamped_quality),
-            &output
-        );
+    WebPConfig config;
+    if (!WebPConfigInit(&config)) {
+        AndroidBitmap_unlockPixels(env, bitmap);
+        logError("WebPConfigInit failed");
+        return nullptr;
     }
-    AndroidBitmap_unlockPixels(env, bitmap);
+    config.lossless = lossless == JNI_TRUE ? 1 : 0;
+    config.quality = static_cast<float>(std::clamp(static_cast<int>(quality), 0, 100));
+    config.method = 6;
+    config.use_sharp_yuv = 1;
+    config.alpha_quality = 100;
+    config.alpha_filtering = 2;
+    config.alpha_compression = 1;
 
-    if (size == 0) {
-        if (output != nullptr) {
-            WebPFree(output);
-        }
+    WebPPicture picture;
+    if (!WebPPictureInit(&picture)) {
+        AndroidBitmap_unlockPixels(env, bitmap);
+        logError("WebPPictureInit failed");
+        return nullptr;
+    }
+    picture.width = static_cast<int>(info.width);
+    picture.height = static_cast<int>(info.height);
+    picture.use_argb = 1;
+    const int imported = WebPPictureImportRGBA(
+        &picture,
+        static_cast<const uint8_t*>(pixels),
+        static_cast<int>(info.stride)
+    );
+    AndroidBitmap_unlockPixels(env, bitmap);
+    if (!imported) {
+        WebPPictureFree(&picture);
+        logError("WebPPictureImportRGBA failed");
+        return nullptr;
+    }
+
+    WebPMemoryWriter writer;
+    WebPMemoryWriterInit(&writer);
+    picture.writer = WebPMemoryWrite;
+    picture.custom_ptr = &writer;
+
+    const int encoded = WebPEncode(&config, &picture);
+    WebPPictureFree(&picture);
+    if (!encoded || writer.size == 0) {
+        WebPMemoryWriterClear(&writer);
         logError("WebP static encoding failed");
         return nullptr;
     }
 
-    jbyteArray result = toByteArray(env, output, size);
-    WebPFree(output);
+    jbyteArray result = toByteArray(env, writer.mem, writer.size);
+    WebPMemoryWriterClear(&writer);
     return result;
 }
 
@@ -268,9 +285,12 @@ Java_com_stickerworld_core_nativecodec_NativeCodec_createAnimEncoder(
     config.lossless = 0;
     config.quality = static_cast<float>(std::clamp(static_cast<int>(quality), 0, 100));
     config.method = std::clamp(static_cast<int>(method), 0, 6);
-    // Alpha rarely carries fine detail in stickers, and 90 keeps the edges
-    // clean while freeing bytes for more frames.
-    config.alpha_quality = 90;
+    // Preserve chroma edges and facial detail instead of smearing them through
+    // 4:2:0 subsampling, and keep sticker transparency crisp.
+    config.use_sharp_yuv = 1;
+    config.alpha_quality = 100;
+    config.alpha_filtering = 2;
+    config.alpha_compression = 1;
     config.thread_level = 1;
 
     WebPAnimEncoder* encoder = WebPAnimEncoderNew(width, height, &options);

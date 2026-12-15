@@ -1,5 +1,6 @@
 package com.stickerworld.feature.editor
 
+import android.content.Context
 import android.graphics.Bitmap
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -7,19 +8,23 @@ import androidx.lifecycle.viewModelScope
 import com.stickerworld.core.common.di.AppDispatcher
 import com.stickerworld.core.common.di.Dispatcher
 import com.stickerworld.core.media.StaticStickerEncoder
+import com.stickerworld.core.media.StickerCompositor
 import com.stickerworld.core.media.StickerSoundEncoder
 import com.stickerworld.core.media.audio.PcmRecorder
 import com.stickerworld.core.model.AppError
 import com.stickerworld.core.model.AppResult
 import com.stickerworld.core.model.SpecViolation
 import com.stickerworld.core.model.StickerTransform
+import com.stickerworld.core.model.TextLayer
 import com.stickerworld.domain.AnimatedSource
 import com.stickerworld.domain.AnimatedStickerBuilder
+import com.stickerworld.domain.AnimatedTrim
 import com.stickerworld.domain.NewSticker
 import com.stickerworld.domain.PackRepository
 import com.stickerworld.domain.PackSummary
 import com.stickerworld.domain.SoundImporter
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Job
@@ -78,6 +83,7 @@ class EditorViewModel
     @Inject
     constructor(
         savedStateHandle: SavedStateHandle,
+        @ApplicationContext private val context: Context,
         private val repository: PackRepository,
         private val soundImporter: SoundImporter,
         private val animatedStickerBuilder: AnimatedStickerBuilder,
@@ -206,8 +212,11 @@ class EditorViewModel
             _state.update { it.copy(soundBytes = null, soundDurationMs = 0) }
         }
 
+        @Suppress("LongMethod")
         fun saveSticker(
             bitmap: Bitmap,
+            transform: StickerTransform,
+            layers: List<TextLayer>,
             packId: String?,
             newPackName: String,
             newPackPublisher: String,
@@ -215,7 +224,21 @@ class EditorViewModel
             if (_state.value.busy) return
             viewModelScope.launch {
                 _state.update { it.copy(busy = true, message = null, failure = null) }
-                val encoded = withContext(ioDispatcher) { StaticStickerEncoder.encode(bitmap) }
+                val encoded =
+                    withContext(ioDispatcher) {
+                        val rendered =
+                            StickerCompositor.render(
+                                resources = context.resources,
+                                source = bitmap,
+                                transform = transform,
+                                layers = layers,
+                            )
+                        try {
+                            StaticStickerEncoder.encode(rendered)
+                        } finally {
+                            rendered.recycle()
+                        }
+                    }
                 if (encoded == null) {
                     _state.update { it.copy(busy = false, message = EditorMessage.EncodeFailed) }
                     return@launch
@@ -291,11 +314,13 @@ class EditorViewModel
             _state.update { it.copy(emoji = emoji) }
         }
 
-        @Suppress("LongMethod", "CyclomaticComplexMethod") // Orchestrates progress, packs and saves.
+        @Suppress("LongMethod", "CyclomaticComplexMethod", "LongParameterList")
         fun saveAnimatedSticker(
             uri: String,
             source: AnimatedSource,
             transform: StickerTransform,
+            trim: AnimatedTrim,
+            layers: List<TextLayer>,
             packId: String?,
             newPackName: String,
             newPackPublisher: String,
@@ -309,7 +334,13 @@ class EditorViewModel
                         val built =
                             when (
                                 val result =
-                                    animatedStickerBuilder.build(uri, source, transform) { progress ->
+                                    animatedStickerBuilder.build(
+                                        uri = uri,
+                                        source = source,
+                                        transform = transform,
+                                        trim = trim,
+                                        layers = layers,
+                                    ) { progress ->
                                         if (animatedSaveCancelled) {
                                             throw CancellationException("Sticker encoding cancelled")
                                         }
