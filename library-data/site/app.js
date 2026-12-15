@@ -3,8 +3,8 @@
 // Links shown on the landing page. Update them if your repository or contact details change.
 const CONFIG = {
   playUrl: "https://play.google.com/store/apps/details?id=com.rn0x.stickerworld",
-  githubUrl: "https://github.com/rn0x",
-  githubLabel: "github.com/rn0x",
+  githubUrl: "https://github.com/rn0x/stickerworld",
+  githubLabel: "github.com/rn0x/stickerworld",
   emailUrl: "mailto:rn0x.me@gmail.com",
   whatsappUrl: "https://wa.me/966553556010",
   whatsappLabel: "+966 55 355 6010",
