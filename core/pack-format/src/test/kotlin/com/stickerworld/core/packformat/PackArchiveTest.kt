@@ -88,6 +88,27 @@ class PackArchiveTest {
     }
 
     @Test
+    fun `written manifest keeps documented format fields explicit`() {
+        val (manifest, files) = validArchive()
+        val result = readFromBytes(writeArchive(manifest, files))
+        assertTrue(result.toString(), result is PackReadResult.Success)
+        val success = result as PackReadResult.Success
+        val manifestJson = success.files.getValue("manifest.json").decodeToString()
+
+        assertTrue(manifestJson, manifestJson.contains("\"format\":\"stickerworld.pack\""))
+        assertTrue(manifestJson, manifestJson.contains("\"formatVersion\":1"))
+        assertTrue(manifestJson, manifestJson.contains("\"frameCount\":1"))
+        assertTrue(manifestJson, manifestJson.contains("\"durationMs\":0"))
+    }
+
+    @Test
+    fun `preview archive name cleans separators and keeps the stkpack extension`() {
+        assertEquals("Funny-pack-1.stkpack", PackArchive.previewArchiveName("Funny  pack -- 1"))
+        assertEquals("Funny-pack.stkpack", PackArchive.previewArchiveName("Funny * pack"))
+        assertEquals("stickers.stkpack", PackArchive.previewArchiveName("***"))
+    }
+
+    @Test
     fun `path traversal names are rejected`() {
         val (manifest, files) = validArchive()
         val malicious = files + PackFile("../evil.webp", stickerBytes(5))

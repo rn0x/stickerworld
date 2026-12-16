@@ -69,6 +69,10 @@ object PackArchive {
         Json {
             ignoreUnknownKeys = true
             isLenient = false
+            // The documented manifest schema keeps format/formatVersion and
+            // sticker defaults explicit so other tools (library admin, validators)
+            // can read every export without relying on Kotlin defaults.
+            encodeDefaults = true
         }
 
     fun write(
@@ -349,7 +353,10 @@ object PackArchive {
             name
                 .replace(Regex("[^A-Za-z0-9\\u0600-\\u06FF _-]"), "")
                 .trim()
-                .replace(Regex("\\s+"), "-")
+                .replace(Regex("[\\s_-]+"), "-")
+                .trim('-')
+                .take(64)
+                .trim('-')
                 .ifEmpty { "stickers" }
         return "$sanitized.$PACK_EXTENSION"
     }

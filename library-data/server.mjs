@@ -46,6 +46,10 @@ const MAX_TOTAL_BYTES = 128 * 1024 * 1024;
 const MAX_COMPRESSION_RATIO = 100;
 const MAX_ENTRY_NAME_LENGTH = 128;
 const ALLOWED_EXTENSIONS = new Set(["webp", "png", "opus", "m4a", "json", "txt", "sha256"]);
+const PACK_SUFFIX = ".stkpack";
+const LEGACY_PACK_SUFFIX = ".stkpack.zip";
+const PACK_FORMAT = "stickerworld.pack";
+const PACK_FORMAT_VERSION = 1;
 
 const ID_RE = /^[a-z0-9][a-z0-9_-]{1,63}$/;
 const PACK_FILE_RE = /^[a-z0-9][a-z0-9_-]{1,63}\.(webp|stkpack)$/;
@@ -142,6 +146,18 @@ function slugify(value) {
 
 function cleanText(value) {
   return value.trim().replace(/\s+/g, " ");
+}
+
+function stripPackExtension(filename) {
+  if (typeof filename !== "string") return null;
+  const lower = filename.toLowerCase();
+  if (lower.endsWith(LEGACY_PACK_SUFFIX)) return filename.slice(0, -LEGACY_PACK_SUFFIX.length);
+  if (lower.endsWith(PACK_SUFFIX)) return filename.slice(0, -PACK_SUFFIX.length);
+  return null;
+}
+
+function isPackFilename(filename) {
+  return stripPackExtension(filename) !== null;
 }
 
 function isValidText(value, maxLength) {
@@ -323,8 +339,15 @@ function validateStkpack(filePath) {
   if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) {
     throw new LibraryError("invalid_pack", "manifest.json is malformed");
   }
-  if (manifest.format !== "stickerworld.pack") throw new LibraryError("invalid_pack", "Unsupported pack format");
-  if (manifest.formatVersion !== 1) throw new LibraryError("invalid_pack", "Unsupported pack format version");
+  // Exports from app versions <= 1.1.1 relied on Kotlin defaults and omitted
+  // these two fields. Treat a missing value as format v1; an explicit other
+  // format or version is still rejected.
+  const format = manifest.format === undefined ? PACK_FORMAT : manifest.format;
+  const formatVersion = manifest.formatVersion === undefined ? PACK_FORMAT_VERSION : manifest.formatVersion;
+  if (format !== PACK_FORMAT) throw new LibraryError("invalid_pack", "Unsupported pack format");
+  if (formatVersion !== PACK_FORMAT_VERSION) {
+    throw new LibraryError("invalid_pack", "Unsupported pack format version");
+  }
 
   let name = manifest.name;
   let publisher = manifest.publisher;
@@ -489,7 +512,7 @@ class LibraryStore {
   }
 
   uniqueImportId(filename, manifest, digest) {
-    let candidate = slugify(path.basename(filename, path.extname(filename)));
+    let candidate = slugify(stripPackExtension(path.basename(filename)) ?? "");
     if (!candidate || candidate.length < 2) candidate = slugify(String(manifest.identifier ?? ""));
     if (!candidate || candidate.length < 2) candidate = `pack-${digest.slice(0, 8)}`;
     if (!ID_RE.test(candidate)) candidate = `pack-${digest.slice(0, 8)}`;
@@ -503,7 +526,8 @@ class LibraryStore {
     if (packId !== null && packId !== undefined && !ID_RE.test(packId)) {
       throw new LibraryError("invalid_id", "Invalid pack id");
     }
-    if (!filename || !filename.toLowerCase().endsWith(".stkpack")) {
+    const filenameStem = stripPackExtension(filename);
+    if (!filename || filenameStem === null || filenameStem.trim().length === 0) {
       throw new LibraryError("invalid_pack", "Only .stkpack files are accepted");
     }
     if (filename.length > 160) throw new LibraryError("invalid_pack", "File name is too long");
@@ -1118,7 +1142,7 @@ function createApp(store, { authRecord, logRequests = false }) {
     if (category !== null && !CATEGORIES.includes(category)) {
       throw new LibraryError("invalid_category", "Unknown category", 400);
     }
-    if (!filename || !filename.toLowerCase().endsWith(".stkpack")) {
+    if (!filename || !isPackFilename(filename) || (stripPackExtension(filename) || "").trim().length === 0) {
       throw new LibraryError("invalid_pack", "Only .stkpack files are accepted", 400);
     }
     const lengthHeader = req.headers["content-length"];

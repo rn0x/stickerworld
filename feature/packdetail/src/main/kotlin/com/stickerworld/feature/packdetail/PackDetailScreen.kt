@@ -188,7 +188,7 @@ fun PackDetailScreen(
         }
     val saveLauncher =
         rememberLauncherForActivityResult(
-            ActivityResultContracts.CreateDocument("application/zip"),
+            ActivityResultContracts.CreateDocument(STICKPACK_MIME),
         ) { uri ->
             val file = pendingExportPath?.let(::File)
             pendingExportPath = null

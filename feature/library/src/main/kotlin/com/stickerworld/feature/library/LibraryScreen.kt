@@ -214,7 +214,7 @@ fun LibraryScreen(
 
     val saveLauncher =
         rememberLauncherForActivityResult(
-            contract = ActivityResultContracts.CreateDocument("application/zip"),
+            contract = ActivityResultContracts.CreateDocument(STICKPACK_MIME),
         ) { uri ->
             val file = pendingExportPath?.let(::File)
             pendingExportPath = null
