@@ -113,7 +113,7 @@ scripts/              bootstrap, build, checks, preflight-release, verify-pack..
 
 ## 📦 الإنتاج وGoogle Play
 
-- **إصدار التطبيق:** `com.rn0x.stickerworld` — `versionCode 4` / `versionName 1.1.2`.
+- **إصدار التطبيق:** `com.rn0x.stickerworld` — `versionCode 5` / `versionName 1.1.3`.
 - **المفتاح:** مفتاح الرفع خارج المستودع في `%USERPROFILE%\.stickerworld-keys\` ويُقرأ عبر `keystore.properties` أو متغير `STICKERWORLD_KEYSTORE` (لا يُرفع أبدًا إلى Git).
 - **بناء AAB مع كل الفحوصات:**
 
@@ -124,9 +124,9 @@ scripts/              bootstrap, build, checks, preflight-release, verify-pack..
 يفحص: `applicationId`، الإصدار، مفتاح الرفع، معرّفات AdMob الحقيقية، توقيع الحزمة (`jarsigner`)، محاذاة 16KB لكل مكتبات `.so` عبر `llvm-readelf`، ثم ينسخ الناتج إلى:
 
 ```
-release\1.1.2-4\stickerworld-1.1.2-4.aab
-release\1.1.2-4\mapping.txt
-release\1.1.2-4\sha256.txt
+release\1.1.3-5\stickerworld-1.1.3-5.aab
+release\1.1.3-5\mapping.txt
+release\1.1.3-5\sha256.txt
 ```
 
 - **خطوات Play Console وقائمة التحقق:** [`docs/06-release.md`](docs/06-release.md) و[`docs/store-listing.md`](docs/store-listing.md) و[`privacy-policy/README.md`](privacy-policy/README.md) (Data safety + نص الإعلان).

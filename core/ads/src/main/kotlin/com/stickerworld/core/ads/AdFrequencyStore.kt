@@ -6,8 +6,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Remembers how many value moments the user had and when the last break was
- * shown, so the caps survive a process restart instead of resetting.
+ * Remembers per-placement counters and when the last break was shown, so the
+ * cadence survives a process restart instead of resetting.
  */
 @Singleton
 class AdFrequencyStore
@@ -17,15 +17,14 @@ class AdFrequencyStore
     ) {
         private val preferences = context.getSharedPreferences("ad_frequency", Context.MODE_PRIVATE)
 
-        val valueMoments: Int
-            get() = preferences.getInt(KEY_VALUE_MOMENTS, 0)
-
         val lastShownAt: Long
             get() = preferences.getLong(KEY_LAST_SHOWN_AT, 0L)
 
-        fun recordValueMoment(): Int {
-            val next = valueMoments + 1
-            preferences.edit().putInt(KEY_VALUE_MOMENTS, next).apply()
+        fun placementCount(placement: AdPlacement): Int = preferences.getInt(keyFor(placement), 0)
+
+        fun recordPlacement(placement: AdPlacement): Int {
+            val next = placementCount(placement) + 1
+            preferences.edit().putInt(keyFor(placement), next).apply()
             return next
         }
 
@@ -33,8 +32,9 @@ class AdFrequencyStore
             preferences.edit().putLong(KEY_LAST_SHOWN_AT, now).apply()
         }
 
+        private fun keyFor(placement: AdPlacement): String = "placement_${placement.name.lowercase()}"
+
         private companion object {
-            const val KEY_VALUE_MOMENTS = "value_moments"
             const val KEY_LAST_SHOWN_AT = "last_shown_at"
         }
     }

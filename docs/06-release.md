@@ -54,8 +54,9 @@ Get-ChildItem $lib -Filter *.so | ForEach-Object { readelf -l $_.FullName | Sele
 
 ## AdMob — قبل أول رفع إنتاجي
 
-معرّف التطبيق `ca-app-pub-7565296297970041~8071062015` مسجّل على الحزمة `com.rn0x.stickerworld`،
-والوحدات: بانر `…/3457204597`، بيني `…/7165174452` — كلها مضبوطة في `app/build.gradle.kts`.
+معرّف التطبيق `ca-app-pub-7565296297970041~5254291989` هو تطبيق `Sticker World` المرتبط بـ Google Play
+على الحزمة `com.rn0x.stickerworld`، والوحدات: بانر `…/2373279095`، بيني `…/4699050372` — كلها مضبوطة في `app/build.gradle.kts`.
+(التطبيق القديم `~8071062015` ووحداته السابقة لم تعد مستخدمة.)
 
 تفاصيل المتابعة:
 

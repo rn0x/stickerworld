@@ -317,6 +317,7 @@ fun PackDetailScreen(
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         viewModel.refreshWhitelist()
+        viewModel.onPackResumed()
     }
 
     var previewSticker by remember { mutableStateOf<StickerItem?>(null) }

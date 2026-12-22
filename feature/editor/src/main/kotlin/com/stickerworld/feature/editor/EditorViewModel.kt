@@ -5,6 +5,8 @@ import android.graphics.Bitmap
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.stickerworld.core.ads.AdBreakRequests
+import com.stickerworld.core.ads.AdPlacement
 import com.stickerworld.core.common.di.AppDispatcher
 import com.stickerworld.core.common.di.Dispatcher
 import com.stickerworld.core.media.StaticStickerEncoder
@@ -87,6 +89,7 @@ class EditorViewModel
         private val repository: PackRepository,
         private val soundImporter: SoundImporter,
         private val animatedStickerBuilder: AnimatedStickerBuilder,
+        private val adBreakRequests: AdBreakRequests,
         @Dispatcher(AppDispatcher.IO) private val ioDispatcher: CoroutineDispatcher,
     ) : ViewModel() {
         val imageUri: String =
@@ -286,6 +289,7 @@ class EditorViewModel
                                 message = null,
                             )
                         }
+                        adBreakRequests.recordDeferred(AdPlacement.STICKER_SAVE)
                     }
                     is AppResult.Failure -> {
                         val message =
@@ -432,6 +436,7 @@ class EditorViewModel
                                         message = null,
                                     )
                                 }
+                                adBreakRequests.recordDeferred(AdPlacement.STICKER_SAVE)
                             }
                             is AppResult.Failure -> {
                                 val message =

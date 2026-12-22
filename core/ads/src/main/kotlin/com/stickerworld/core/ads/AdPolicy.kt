@@ -1,27 +1,50 @@
 package com.stickerworld.core.ads
 
 /**
- * Frequency policy for interstitials. A value moment is a finished job the user
- * wanted: export, share, import, pack creation or a confirmed WhatsApp add. The
- * break lands after the win, never before it.
+ * Per-placement cadence plus global guardrails for interstitials. Each placement
+ * counts only finished jobs; the break lands after the win, never before it.
  */
 object AdPolicy {
-    /** Nothing before the third value moment: the app must feel free first. */
-    const val MIN_VALUE_MOMENTS = 3
+    /** Export, share, import and pack creation qualify on every second success. */
+    const val PACK_ACTION_CADENCE = 2
 
-    /** Google also wants a visible gap between two full-screen ads. */
-    const val MIN_INTERVAL_MS = 180_000L
+    /** Sticker conversion qualifies on every fifth successful save. */
+    const val STICKER_SAVE_CADENCE = 5
+
+    /** A confirmed WhatsApp add qualifies every time, bounded by the global gap. */
+    const val ADD_TO_WHATSAPP_CADENCE = 1
+
+    /** Minimum gap between two shown interstitials, including the ad itself. */
+    const val MIN_INTERVAL_MS = 30_000L
 
     /** A session should never feel like an ad reel. */
-    const val MAX_PER_SESSION = 3
+    const val MAX_PER_SESSION = 4
+
+    fun cadenceFor(placement: AdPlacement): Int =
+        when (placement) {
+            AdPlacement.EXPORT,
+            AdPlacement.SHARE,
+            AdPlacement.IMPORT,
+            AdPlacement.CREATE_PACK,
+            -> PACK_ACTION_CADENCE
+            AdPlacement.ADD_TO_WHATSAPP -> ADD_TO_WHATSAPP_CADENCE
+            AdPlacement.STICKER_SAVE -> STICKER_SAVE_CADENCE
+        }
+
+    /** True when this placement's counter just reached its cadence. */
+    fun shouldRequest(
+        placement: AdPlacement,
+        placementCount: Int,
+    ): Boolean {
+        if (placementCount <= 0) return false
+        return placementCount % cadenceFor(placement) == 0
+    }
 
     fun canShow(
-        valueMoments: Int,
         lastShownAt: Long,
         now: Long,
         shownThisSession: Int,
     ): Boolean {
-        if (valueMoments < MIN_VALUE_MOMENTS) return false
         if (shownThisSession >= MAX_PER_SESSION) return false
         if (lastShownAt <= 0L) return true
         return now - lastShownAt >= MIN_INTERVAL_MS

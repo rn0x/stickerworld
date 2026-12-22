@@ -57,7 +57,7 @@ class AdsControllerImpl
                 if (!consent.canRequestAds()) return@withLock false
 
                 val now = System.currentTimeMillis()
-                if (!AdPolicy.canShow(frequency.valueMoments, frequency.lastShownAt, now, shownThisSession)) {
+                if (!AdPolicy.canShow(frequency.lastShownAt, now, shownThisSession)) {
                     return@withLock false
                 }
 

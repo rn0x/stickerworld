@@ -21,6 +21,7 @@ import com.stickerworld.core.datastore.AppLocale
 import com.stickerworld.core.datastore.ThemeMode
 import com.stickerworld.core.designsystem.theme.StickerWorldTheme
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.filterNotNull
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -55,13 +56,13 @@ class MainActivity : ComponentActivity() {
                 viewModel.syncAdsPermission()
             }
 
-            // A break is only shown while this window is in front: a request
-            // raised from another activity (file-manager import) is counted but
-            // never drawn over someone else's screen.
+            // A break is only shown while this window is in front and on a safe
+            // screen; requests from editor-like screens wait until they close.
             LaunchedEffect(Unit) {
                 lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                    viewModel.adBreakRequests.requests.collect {
+                    viewModel.adBreakRequests.pending.filterNotNull().collect { pending ->
                         viewModel.adsController.maybeShowInterstitial(this@MainActivity)
+                        viewModel.adBreakRequests.consume(pending.id)
                     }
                 }
             }

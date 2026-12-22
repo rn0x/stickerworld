@@ -30,10 +30,10 @@ val keystoreProperties =
 val testBannerUnit = "ca-app-pub-3940256099942544/6300978111"
 val testInterstitialUnit = "ca-app-pub-3940256099942544/1033173712"
 
-// Live units: AdMob -> Sticker World -> ad units. Paste the two ids here.
+// Live units: AdMob -> Sticker World (Play-linked app) -> ad units.
 // Empty values keep test ads in release, which earn nothing.
-val liveBannerUnit = "ca-app-pub-7565296297970041/3457204597"
-val liveInterstitialUnit = "ca-app-pub-7565296297970041/7165174452"
+val liveBannerUnit = "ca-app-pub-7565296297970041/2373279095"
+val liveInterstitialUnit = "ca-app-pub-7565296297970041/4699050372"
 
 android {
     namespace = "com.stickerworld.app"
@@ -51,12 +51,12 @@ android {
 
     defaultConfig {
         applicationId = appId
-        versionCode = 4
-        versionName = "1.1.2"
+        versionCode = 5
+        versionName = "1.1.3"
         // The store listing id stays the release one in every build type.
         buildConfigField("String", "STORE_APP_ID", "\"$appId\"")
         // Live AdMob app id; debug overrides it with Google's test id.
-        manifestPlaceholders["admobAppId"] = "ca-app-pub-7565296297970041~8071062015"
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-7565296297970041~5254291989"
     }
 
     buildTypes {

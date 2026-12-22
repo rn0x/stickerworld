@@ -214,6 +214,11 @@ class PackDetailViewModel
             }
         }
 
+        /** Releases a break deferred by an editor, where ads are forbidden. */
+        fun onPackResumed() {
+            adBreakRequests.releaseDeferred()
+        }
+
         companion object {
             const val PACK_ID_ARG = "packId"
         }

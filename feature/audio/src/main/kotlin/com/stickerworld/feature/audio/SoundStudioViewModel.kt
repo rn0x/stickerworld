@@ -285,7 +285,8 @@ class SoundStudioViewModel
                         _state.update {
                             it.copy(busy = false, savedPackId = result.value.packId)
                         }
-                        if (createdNewPack) adBreakRequests.request(AdPlacement.CREATE_PACK)
+                        if (createdNewPack) adBreakRequests.recordDeferred(AdPlacement.CREATE_PACK)
+                        adBreakRequests.recordDeferred(AdPlacement.STICKER_SAVE)
                     }
                     is AppResult.Failure -> {
                         val message =
