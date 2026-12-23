@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 76" width="300" height="76" role="img" aria-label="Download APK from GitHub Releases">
+  <defs>
+    <linearGradient id="fill" x1="0" y1="0" x2="300" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6C4DF6"/>
+      <stop offset="1" stop-color="#00D4C8"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="298" height="74" rx="16" fill="url(#fill)"/>
+  <circle cx="42" cy="38" r="19" fill="#FFFFFF" opacity="0.16"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 25v22"/>
+    <path d="m33.5 39 8.5 8.5 8.5-8.5"/>
+    <path d="M32 53h20" opacity="0.85"/>
+  </g>
+  <text x="74" y="34" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Download APK</text>
+  <text x="74" y="54" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#EAF8F8">GitHub Releases · Android 8.0+</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Sticker World languages icon">
+
+  <defs>
+    <linearGradient id="brand" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6C4DF6"/>
+      <stop offset="1" stop-color="#00D4C8"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="46" height="46" rx="14" fill="url(#brand)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="24" cy="24" r="13.5"/>
+    <ellipse cx="24" cy="24" rx="6.2" ry="13.5"/>
+    <path d="M10.5 24h27"/>
+    <path d="M13 17.5h22M13 30.5h22" opacity="0.75"/>
+  </g>
+</svg>

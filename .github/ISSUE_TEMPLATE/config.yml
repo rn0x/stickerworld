@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/rn0x/stickerworld/security/advisories/new
+    about: Report security issues privately instead of opening a public issue.
+  - name: Sticker World website
+    url: https://stickerworld.i8x.net/
+    about: Privacy policy, public sticker library, and downloads.

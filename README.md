@@ -1,160 +1,184 @@
-# Sticker World 🎨🎙️
+# Sticker World
 
-تطبيق Android لصنع **ملصقات واتساب صوتية ومتحركة** بسرعة وبجودة — صور، فيديو، GIF، مع صوت Opus — بمعالجة محلية بالكامل، بلا حساب وبلا رفع لوسائط المستخدم.
+<p align="center">
+  <img src="brand/store/icon-512-launcher.png" width="104" alt="أيقونة تطبيق Sticker World">
+</p>
 
-> **Sticker World** — أسرع وأجمل طريقة لصنع ملصقات واتساب بصوت على Android.
+<p align="center">
+  <strong>صانع ملصقات واتساب صوتية ومتحركة — يعمل على جهازك بلا حساب وبلا رفع.</strong><br>
+  أنشئ حزم ملصقات ثابتة ومتحركة وبصوت من الصور والفيديو وملفات GIF وتسجيلاتك الصوتية.
+</p>
 
-[![Website](https://img.shields.io/badge/Website-stickerworld.i8x.net-0f766e?style=flat-square)](https://stickerworld.i8x.net/)
-[![Google Play](https://img.shields.io/badge/Google%20Play-Sticker%20World-3ddc84?style=flat-square&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.rn0x.stickerworld)
-[![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square&logo=android&logoColor=white)](#)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7f52ff?style=flat-square&logo=kotlin&logoColor=white)](#)
+<p align="center">
+  <a href="https://play.google.com/store/apps/details?id=com.rn0x.stickerworld"><img src="brand/readme/get-google-play.svg" height="62" alt="احصل عليه من Google Play"></a>
+  <a href="https://github.com/rn0x/stickerworld/releases/latest"><img src="brand/readme/download-apk.svg" height="62" alt="تحميل APK من GitHub Releases"></a>
+</p>
 
----
+<p align="center">
+  <a href="https://play.google.com/store/apps/details?id=com.rn0x.stickerworld"><img src="https://img.shields.io/badge/Google%20Play-com.rn0x.stickerworld-00B8AD?style=flat-square&labelColor=14121F&logo=googleplay&logoColor=white" alt="Google Play package com.rn0x.stickerworld"></a>
+  <a href="https://github.com/rn0x/stickerworld/releases"><img src="https://img.shields.io/github/downloads/rn0x/stickerworld/total?style=flat-square&labelColor=14121F&color=6C4DF6&label=Downloads" alt="عدد التحميلات من GitHub Releases"></a>
+  <a href="https://github.com/rn0x/stickerworld/releases/latest"><img src="https://img.shields.io/github/v/release/rn0x/stickerworld?style=flat-square&labelColor=14121F&color=00D4C8&label=Release" alt="أحدث إصدار"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/rn0x/stickerworld?style=flat-square&labelColor=14121F&color=FFB020&label=License" alt="الترخيص"></a>
+  <a href="https://stickerworld.i8x.net/"><img src="https://img.shields.io/badge/Website-stickerworld.i8x.net-6C4DF6?style=flat-square&labelColor=14121F" alt="الموقع الرسمي"></a>
+</p>
 
-## ✨ المميزات
-
-- **ملصقات ثابتة ومتحركة:** WebP ‏512×512 ضمن حدود واتساب (≤100KB ثابت، ≤500KB متحرك، ≤10 ثوانٍ).
-- **صوت للملصق:** تسجيل مباشر أو استيراد صوت وتحويله إلى **Opus/Ogg** (48kHz mono 32kbps)، متوافق مع WhatsApp 2.26.48+.
-- **فيديو وGIF:** قص المدة، اختيار الإطارات، وتحويلها إلى ملصق متحرك.
-- **محرر مدمج:** قص الفيديو/GIF حتى 10 ثوانٍ، إطار «كامل» أو «ملء» مع قص/تكبير بإصبعين، إزالة خلفية للصور، طبقات نص متعددة (حتى 12) بـ8 خطوط عربية/إنجليزية وRTL/LTR وحدود وظل وخلفية وتدوير، معاينة متحركة مطابقة تمامًا للملصق النهائي.
-- **جودة ترميز أعلى:** مسار فك فيديو بتصحيح ألوان BT.601/709/2020 واحترام التدوير وcrop، ومخطط ترميز يحافظ على الجودة أولًا ثم معدل الإطارات ثم المدة (بدل خفض الجودة إلى الصفر).
-- **مكتبة عامة عن بُعد:** حزم متنوعة (مضحكة، نصوص، إسلامية، رومانسية، غير ذلك) تُحمَّل من `https://stickerworld.i8x.net` مع:
-  - حفظ الكتالوج والأغلفة محليًا للعمل **بدون إنترنت**.
-  - تنزيل مُجزَّأ (4 أجزاء متوازية عبر HTTP Range)، **إيقاف مؤقت/استئناف/إلغاء**، نسبة تقدم وحجم متبقٍ.
-  - تحقق SHA-256 وفحص كامل للحزمة قبل التثبيت.
-- **حزم `.stkpack`:** تصدير/استيراد/مشاركة حزمة كملف واحد، مع حماية ضد Zip Slip وZip bombs.
-- **إضافة لواتساب:** ContentProvider متوافق مع عقد واتساب الرسمي (بيانات، ملصقات، أصوات، أيقونة، `image_data_version`).
-- **8 لغات:** العربية (RTL كامل)، الإنجليزية، الإسبانية، الفرنسية، الهندية، الإندونيسية، التركية، الأردية — مع وضع نهاري/ليلي/تلقائي.
-- **إعلانات محترمة:** AdMob + موافقة UMP، **بلا إعلانات داخل المحرر أو فوق زر «أضف إلى واتساب»**.
-- **خصوصية أولًا:** `allowBackup=false`، منع الاتصال غير المشفّر، لا تحليلات، لا رفع لوسائط المستخدم.
+<p align="center">
+  <a href="README.en.md">English</a>
+</p>
 
 ---
 
-## 📱 لقطات الشاشة
+## التحميل
+
+| المصدر | الرابط | ملاحظات |
+|---|---|---|
+| Google Play | <https://play.google.com/store/apps/details?id=com.rn0x.stickerworld> | الإصدار الرسمي والتحديثات التلقائية |
+| GitHub Releases | <https://github.com/rn0x/stickerworld/releases/latest> | ملف APK موقّع مباشر لكل الأجهزة (arm64-v8a، armeabi-v7a، x86، x86_64) |
+| معرّف الحزمة | `com.rn0x.stickerworld` | الإصدار الحالي `1.1.3` (versionCode `5`) |
+| الموقع الرسمي | <https://stickerworld.i8x.net/> | المكتبة العامة وسياسة الخصوصية |
+
+يتطلب Android 8.0 (API 26) أو أحدث، وتثبيت WhatsApp أو WhatsApp Business على الجهاز. أصوات حزم الملصقات تحتاج WhatsApp 2.26.48.10 أو أحدث على Android.
+
+عدد التحميلات في الشارة أعلاه يُقرأ مباشرة من GitHub Releases.
+
+## المتطلبات
+
+- Android 8.0 (API 26) أو أحدث.
+- WhatsApp أو WhatsApp Business مثبت على الجهاز.
+- لدعم صوت الحزمة: WhatsApp 2.26.48 أو أحدث.
+- لا يلزم حساب أو بريد إلكتروني، والتطبيق يعمل بدون إنترنت (الشبكة للإعلانات وتحميل المكتبة العامة فقط).
+
+## المميزات
 
 <table>
   <tr>
-    <td><img src="library-data/site/assets/screens/ar-01-home.webp" width="220" alt="الرئيسية (عربي)"></td>
-    <td><img src="library-data/site/assets/screens/ar-03-sound.webp" width="220" alt="إضافة صوت"></td>
-    <td><img src="library-data/site/assets/screens/en-01-home.webp" width="220" alt="Home (English)"></td>
-    <td><img src="library-data/site/assets/screens/en-04-pack-reactions.webp" width="220" alt="Sticker pack (English)"></td>
+    <td width="48"><img src="brand/readme/static.svg" width="40" alt=""></td>
+    <td><strong>ملصقات ثابتة</strong><br>من صورة في المعرض أو الكاميرا، تُضبط إلى مقاس واتساب 512×512 وتُضغط تحت 100KB.</td>
+  </tr>
+  <tr>
+    <td><img src="brand/readme/animated.svg" width="40" alt=""></td>
+    <td><strong>ملصقات متحركة</strong><br>من الفيديو أو GIF كملصق WebP متحرك 512×512 خلال 10 ثوانٍ وتحت 500KB، مع إمكانية الاحتفاظ بصوت الفيديو أو إسكاته.</td>
+  </tr>
+  <tr>
+    <td><img src="brand/readme/audio.svg" width="40" alt=""></td>
+    <td><strong>ملصقات صوتية</strong><br>سجّل صوتك حتى 10 ثوانٍ أو استورد ملفاً صوتياً، ويُحوَّل إلى Opus/Ogg ‏(48kHz، mono، 32kbps) ليُشغَّل عند النقر على الملصق في واتساب.</td>
+  </tr>
+  <tr>
+    <td><img src="brand/readme/editor.svg" width="40" alt=""></td>
+    <td><strong>محرر مدمج</strong><br>قص الفيديو، إطار كامل أو ملء، قص وتكبير بإصبعين، إزالة خلفية الصور، وطبقات نص متعددة (حتى 12) بخطوط عربية وإنجليزية واتجاه RTL/LTR.</td>
+  </tr>
+  <tr>
+    <td><img src="brand/readme/library.svg" width="40" alt=""></td>
+    <td><strong>مكتبة جاهزة</strong><br>حزم مجانية (مضحكة، نصوص، إسلامية، حب) مع تصنيفات وبحث، وتنزيل مُجزَّأ قابل للإيقاف والاستئناف والتحقق من SHA-256.</td>
+  </tr>
+  <tr>
+    <td><img src="brand/readme/share.svg" width="40" alt=""></td>
+    <td><strong>حزم قابلة للمشاركة</strong><br>3 إلى 30 ملصقاً في الحزمة، تصدير واستيراد بصيغة <code>.stkpack</code> كملف واحد مع رفض الملفات التالفة برسالة واضحة.</td>
+  </tr>
+  <tr>
+    <td><img src="brand/readme/privacy.svg" width="40" alt=""></td>
+    <td><strong>خصوصية أولاً</strong><br>لا حساب ولا رفع لوسائطك؛ كل المعالجة على الجهاز، ونسخ احتياطي معطّل، واتصال HTTPS فقط، وبلا تحليلات.</td>
+  </tr>
+  <tr>
+    <td><img src="brand/readme/languages.svg" width="40" alt=""></td>
+    <td><strong>8 لغات وRTL كامل</strong><br>العربية والإنجليزية والإسبانية والفرنسية والهندية والإندونيسية والتركية والأردية، مع وضع نهاري وليلي وتلقائي.</td>
   </tr>
 </table>
 
-المزيد من الأصول ولقطات المتجر في [`brand/store/`](brand/store/) ولصفحة الموقع في [`library-data/site/assets/`](library-data/site/assets/).
+الإعلانات عبر AdMob مع موافقة UMP، ولا تظهر أي إعلانات داخل المحرر أو فوق زر «أضف إلى واتساب».
 
----
+## لقطات الشاشة
 
-## 🚀 روابط
+<table>
+  <tr>
+    <td><img src="library-data/site/assets/screens/ar-01-home.webp" width="220" alt="الشاشة الرئيسية بالعربية"></td>
+    <td><img src="library-data/site/assets/screens/ar-03-sound.webp" width="220" alt="استوديو تسجيل الصوت بالعربية"></td>
+    <td><img src="library-data/site/assets/screens/ar-04-pack-reactions.webp" width="220" alt="معاينة حزمة ملصقات بالعربية"></td>
+    <td><img src="library-data/site/assets/screens/en-02-addstickers.webp" width="220" alt="إضافة ملصقات في Sticker World"></td>
+  </tr>
+</table>
 
-| الوجهة | الرابط |
+المزيد من اللقطات والأصول في [`brand/store/`](brand/store/) ولقطات المتجر الكاملة في [`brand/store/screenshots/`](brand/store/screenshots/).
+
+## كيف يعمل
+
+1. اختر نوع الحزمة: ثابتة أو متحركة (لا يمكن خلط النوعين في حزمة واحدة، حسب قواعد واتساب).
+2. أضف الملصقات من الصور أو الفيديو أو GIF أو الصوت، ثم رتّبها وأضف لكل ملصق إيموجي (حتى 3).
+3. راجع المعاينة المتحركة؛ المقطع النهائي يطابق ما سيظهر في واتساب.
+4. اضغط «أضف إلى واتساب»، أو صدّر الحزمة كملف `.stkpack` لمشاركتها.
+
+يُسجَّل كل ملصق داخل `filesDir` الخاص بالتطبيق، وتبقى بيانات الحزمة داخل قاعدة بيانات محلية. لا يوجد مسار رفع سحابي.
+
+## البنية التقنية
+
+| المجال | التقنية |
 |---|---|
-| الموقع الرسمي | https://stickerworld.i8x.net/ |
-| Google Play | https://play.google.com/store/apps/details?id=com.rn0x.stickerworld |
-| المكتبة العامة (API) | https://stickerworld.i8x.net/library/catalog.json |
-| سياسة الخصوصية | https://stickerworld.i8x.net/privacy-policy/ |
-| لوحة تحكم المكتبة | `https://stickerworld.i8x.net/admin/` (كلمة المرور في `library-data/.env`) |
-| `app-ads.txt` | https://stickerworld.i8x.net/app-ads.txt |
-
----
-
-## 🧱 البنية
+| التطبيق | Kotlin، Jetpack Compose، Material 3، Navigation Compose، Hilt، Room، DataStore |
+| الوسائط | JNI مع libwebp 1.6.0 وlibopus 1.5.2، وOgg Opus writer مخصص |
+| عقد واتساب | `core/sticker-spec` ثوابت موحّدة، و`core/whatsapp` يضم `StickerContentProvider` وفحص whitelist |
+| الحزم | `core/pack-format` لقراءة وكتابة `.stkpack` مع حماية Zip Slip وZip bombs |
+| المكتبة العامة | خادم Node.js بلا تبعيات npm في `library-data/` مع لوحة تحكم محمية |
 
 ```
-app/                  تطبيق Android (UI, Navigation, DI, بث/استيراد .stkpack)
+app/                  تطبيق Android والتنقّل وواجهات الإضافة والاستيراد
 feature/              home, library, editor, audio, packdetail, importexport, discover, settings
-domain/               حالات واستخدامات (RemoteLibrary states, download errors...)
-data/                 Room + RemoteLibraryRepositoryImpl + HTTP Range downloader + cache
+domain/               الحالات واستخدامات المكتبة العامة والتنزيل
+data/                 Room، المستودعات، تنزيل HTTP Range، والكاش
 core/
-  sticker-spec/       ثوابت واتساب ومدقّق (JVM خالص)
-  pack-format/        قراءة/كتابة .stkpack وتحصين الأرشيف
-  whatsapp/           StickerContentProvider + whitelist + intent الإضافة
-  media/              ترميز WebP/Opus عبر JNI + Ogg Opus writer
-  native/             CMake + libwebp 1.6.0 + libopus 1.5.2 (صفحات 16KB)
+  sticker-spec/       ثوابت واتساب والتحقق (JVM خالص)
+  pack-format/        صيغة .stkpack وتحصين الأرشيف
+  whatsapp/           ContentProvider وwhitelist وintent الإضافة
+  media/              ترميز WebP وOpus عبر JNI
+  native/             CMake وlibwebp وlibopus (صفحات 16KB)
   database/ datastore/ ads/ designsystem/ common/ model/
-build-logic/          Convention plugins (Android/Kotlin/Compose/Hilt)
-library-data/         لوحة تحكم Node.js + موقع عام + مجلد نشر واحد
-  server.mjs          خادم بدون تبعيات npm (API, Range, 404, أمان)
-  static/             لوحة التحكم /admin/
-  site/               الموقع العام عربي/English + 404 + الأصول
-  public/             جذر النشر (catalog, covers, stkpack, privacy, app-ads) — غير متتبّع
-  private/            سجل التدقيق + مؤقتات الرفع — غير متتبّع
-  Dockerfile / docker-compose.yml
-docs/                 العقد، الوسائط، الصيغة، الأمان، النشر، المتجر...
-privacy-policy/       صفحة سياسة الخصوصية
-brand/                الهوية وأصول Google Play
-scripts/              bootstrap, build, checks, preflight-release, verify-pack...
+build-logic/          Convention plugins لـ Android وKotlin وCompose وHilt
+library-data/         لوحة تحكم Node.js والموقع العام (نشر بمجلد واحد)
+docs/                 العقد، الوسائط، الصيغة، الأمان، النشر، المتجر
+brand/                الهوية وأصول Google Play وأصول README
+scripts/              bootstrap, build, checks, preflight-release, verify-pack
 ```
 
----
+## البناء من المصدر
 
-## 🛠️ التشغيل السريع
-
-**المتطلبات:** JDK 17، Android SDK (platform 36، build-tools 35)، NDK 27.2.12479018، CMake 3.22.1 (يثبّتها `bootstrap`)، اتصال إنترنت لتحميل الاعتماديات.
+**المتطلبات:** JDK 17، Android SDK (platform 36، build-tools 35)، NDK 27.2.12479018، CMake 3.22.1 (يثبّتها `bootstrap`).
 
 ```powershell
-# 1) تجهيز البيئة وتحميل libwebp/libopus
+# تجهيز البيئة وتحميل libwebp وlibopus
 .\scripts\bootstrap.ps1
 .\scripts\fetch-native-deps.ps1
 
-# 2) بناء Debug
+# بناء Debug
 .\scripts\build-debug.ps1
 
-# 3) تثبيت على جهاز/محاكي
+# تثبيت على جهاز أو محاكي
 .\scripts\install-debug.ps1
 
-# 4) كل بوابات الجودة (ktlint + detekt + lint + tests)
+# كل بوابات الجودة: ktlint + detekt + lint + tests
 .\scripts\run-checks.ps1
 ```
 
-على Linux/macOS استخدم `./gradlew` مباشرة (يتطلب `chmod +x gradlew`، ووجود نفس حزم Android SDK/NDK/CMake).
+على Linux وmacOS استخدم `./gradlew` مباشرة مع نفس حزم Android SDK وNDK وCMake. ملفات التوقيع ومفتاح الرفع تبقى خارج المستودع ولا تُرفع إلى Git.
 
----
-
-## 📦 الإنتاج وGoogle Play
-
-- **إصدار التطبيق:** `com.rn0x.stickerworld` — `versionCode 5` / `versionName 1.1.3`.
-- **المفتاح:** مفتاح الرفع خارج المستودع في `%USERPROFILE%\.stickerworld-keys\` ويُقرأ عبر `keystore.properties` أو متغير `STICKERWORLD_KEYSTORE` (لا يُرفع أبدًا إلى Git).
-- **بناء AAB مع كل الفحوصات:**
+لبناء حزمة الإنتاج والتحقق منها:
 
 ```powershell
 .\scripts\preflight-release.ps1
 ```
 
-يفحص: `applicationId`، الإصدار، مفتاح الرفع، معرّفات AdMob الحقيقية، توقيع الحزمة (`jarsigner`)، محاذاة 16KB لكل مكتبات `.so` عبر `llvm-readelf`، ثم ينسخ الناتج إلى:
+يفحص `applicationId` والإصدار ومفتاح الرفع ومعرّفات AdMob وتوقيع الحزمة ومحاذاة 16KB لكل مكتبات `.so`، ثم ينسخ الناتج مع `mapping.txt` و`sha256.txt` إلى `release\<versionName>-<versionCode>\`.
 
-```
-release\1.1.3-5\stickerworld-1.1.3-5.aab
-release\1.1.3-5\mapping.txt
-release\1.1.3-5\sha256.txt
-```
+## الأمان والخصوصية
 
-- **خطوات Play Console وقائمة التحقق:** [`docs/06-release.md`](docs/06-release.md) و[`docs/store-listing.md`](docs/store-listing.md) و[`privacy-policy/README.md`](privacy-policy/README.md) (Data safety + نص الإعلان).
-- **المكتبة العامة والموقع:** مجلد واحد `library-data/` قابل للرفع والتشغيل بـ Node 20+ بدون `npm install`، أو عبر Docker Compose. راجع [`library-data/README.md`](library-data/README.md) و[`docs/10-bundled-packs.md`](docs/10-bundled-packs.md).
-  - في نسخة جديدة: انسخ `privacy-policy/index.html` إلى `library-data/public/privacy-policy/index.html` و`app-ads.txt` إلى `library-data/public/app-ads.txt` (لأن `public/` غير متتبّع في Git)، واضبط `.env` ثم:
+- `StickerContentProvider` هو المكوّن المكشوف الوحيد للملصقات، بصلاحية `com.whatsapp.sticker.READ` وفحص UID لتطبيقي واتساب وواتساب بزنس.
+- كل وسائط المستخدم داخل `filesDir` الخاص بالتطبيق، مع `allowBackup=false` وقواعد استخراج بيانات تستثني كل شيء.
+- HTTPS فقط (`usesCleartextTraffic=false`)؛ الاستثناء الوحيد للاتصال المحلي `10.0.2.2` في نسخة debug.
+- استيراد الحزم عبر `ZipFile` مع رفض المسارات الخبيثة والتشفير والروابط الرمزية وتحديد الحجم ونسبة الضغط، ثم تحقق SHA-256 وقراءة `PackArchive.read`.
+- لوحة تحكم المكتبة العامة تستخدم scrypt في الذاكرة وجلسات HttpOnly/SameSite/Secure وCSRF وتحديد محاولات الدخول وسياسة CSP صارمة.
+- لا تحليلات ولا تتبّع، والشبكة تُستخدم للإعلانات وتحميل المكتبة العامة فقط.
 
-```bash
-cd library-data
-node server.mjs init
-node server.mjs serve          # أو: docker compose up -d --build
-```
+راجع [`docs/04-security.md`](docs/04-security.md) و[`privacy-policy/index.html`](privacy-policy/index.html) للتفاصيل الكاملة، وللإبلاغ عن ثغرة اتبع [`SECURITY.md`](SECURITY.md).
 
-- **روابط الموقع:** عدّل `CONFIG` في `library-data/site/app.js` ثم أعد نشر `library-data/site/`.
-
----
-
-## 🔐 الأمان والخصوصية
-
-- ContentProvider للملصقات فقط هو المكشوف، بصلاحية `com.whatsapp.sticker.READ` وفحص UID لتطبيقي واتساب/واتساب بزنس.
-- كل ملفات المستخدم داخل `filesDir` الخاص بالتطبيق؛ لا نسخ احتياطي، ولا رفع للوسائط.
-- الشبكة HTTPS فقط (`usesCleartextTraffic=false`؛ استثناء `10.0.2.2` في debug فقط).
-- استيراد الحزم عبر `ZipFile` مع رفض المسارات الخبيثة والتشفير والروابط الرمزية وتحديد الحجم ونسبة الضغط، ثم SHA-256 و`PackArchive.read`.
-- لوحة المكتبة: scrypt في الذاكرة، جلسات HttpOnly/SameSite/Secure، CSRF، تحديد محاولات الدخول، CSP صارم، وتحقق كامل من الحزم قبل النشر الذري.
-- التفاصيل الكاملة في [`docs/04-security.md`](docs/04-security.md) و[`privacy-policy/index.html`](privacy-policy/index.html).
-
----
-
-## 📚 التوثيق
+## التوثيق
 
 | الموضوع | الملف |
 |---|---|
@@ -166,23 +190,22 @@ node server.mjs serve          # أو: docker compose up -d --build
 | الإعلانات والموافقة | [`docs/05-ads.md`](docs/05-ads.md) |
 | الاختبارات | [`docs/05-testing.md`](docs/05-testing.md) |
 | النشر وGoogle Play | [`docs/06-release.md`](docs/06-release.md) |
-| الهوية | [`docs/07-branding.md`](docs/07-branding.md) |
+| الهوية البصرية | [`docs/07-branding.md`](docs/07-branding.md) |
 | اللغات | [`docs/08-localization.md`](docs/08-localization.md) |
 | الربح | [`docs/09-monetization.md`](docs/09-monetization.md) |
 | المكتبة العامة واللوحة | [`docs/10-bundled-packs.md`](docs/10-bundled-packs.md) |
 | قائمة المتجر | [`docs/store-listing.md`](docs/store-listing.md) |
+| سجل التغييرات | [`CHANGELOG.md`](CHANGELOG.md) |
+| إشعارات الطرف الثالث | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
 
----
+## المساهمة والمشاكل
 
-## 🌍 English (summary)
+المشروع مفتوح المصدر ومساهماتك مرحّب بها. افتح issue لوصف الخطأ أو الاقتراح مع خطوات إعادة الإنتاج وإصدار Android ونسخة التطبيق، أو أرسل Pull Request صغيراً ومختصراً مع اختبار عند إصلاح خطأ. قبل إرسال أي تغيير شغّل `.\scripts\run-checks.ps1`.
 
-**Sticker World** is an Android app (Kotlin, Jetpack Compose, Room, Hilt) for creating WhatsApp static, animated, and **voice** sticker packs locally — from photos, video, GIFs, and live recording — with Opus audio, `.stkpack` import/export, a hardened WhatsApp ContentProvider, a remote public library with offline catalog caching and resumable parallel downloads, plus a zero-dependency Node.js admin dashboard, bilingual landing page, and Docker deployment in `library-data/`.
+- المشاكل والاقتراحات: <https://github.com/rn0x/stickerworld/issues>
 
-Build with JDK 17 + Android SDK 36 + NDK 27.2; run `./scripts/run-checks.ps1` for quality gates and `./scripts/preflight-release.ps1` for a signed, 16KB-aligned Play AAB. See the docs table above for the full contract, security, and release guides.
+## الترخيص
 
----
+الكود المصدري مرخّص تحت [MIT License](LICENSE). الأصول والخطوط والمكتبات الخارجية تخضع لتراخيصها المذكورة في [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-## 📄 الترخيص
-
-خاص — جميع الحقوق محفوظة. انظر [`LICENSE`](LICENSE). الأصول المضمّنة أصلية أو بترخيص يسمح بالتوزيع التجاري.  
-WhatsApp علامة تجارية لـ Meta Platforms, Inc.، وهذا المشروع غير تابع لها ولا معتمد منها.
+اسم **Sticker World** وشعاره علامتان تجاريتان لصاحب المشروع. **WhatsApp** و**WhatsApp Business** علامتان تجاريتان لشركة Meta Platforms, Inc.، وهذا المشروع غير تابع لواتساب ولا معتمد أو مدعوم منها.

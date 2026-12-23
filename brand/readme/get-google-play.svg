@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 76" width="300" height="76" role="img" aria-label="Get it on Google Play">
+  <defs>
+    <linearGradient id="edge" x1="0" y1="0" x2="300" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6C4DF6"/>
+      <stop offset="1" stop-color="#00D4C8"/>
+    </linearGradient>
+    <linearGradient id="play" x1="27" y1="19" x2="57" y2="57" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6C4DF6"/>
+      <stop offset="1" stop-color="#00D4C8"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="298" height="74" rx="16" fill="#14121F" stroke="url(#edge)" stroke-width="2"/>
+  <path d="M29 18.5 57.5 38 29 57.5z" fill="url(#play)"/>
+  <path d="M29 18.5 40.5 30.2 29 38z" fill="#FFFFFF" opacity="0.25"/>
+  <text x="72" y="30" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.9" fill="#B9B5D2">GET IT ON</text>
+  <text x="72" y="57" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF">Google Play</text>
+</svg>

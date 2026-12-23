@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a crash, wrong sticker output, or pack import failure.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Sticker World. Do not attach personal photos or audio.
+        For security issues, use the private advisory link in SECURITY.md instead.
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: Shown in Settings > About (for example 1.1.3, versionCode 5).
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      placeholder: Pixel 7, Android 15
+    validations:
+      required: true
+  - type: input
+    id: whatsapp
+    attributes:
+      label: WhatsApp version and variant
+      placeholder: WhatsApp 2.26.48.10 or WhatsApp Business
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Choose ...
+        3. Tap ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and logs
+      description: Paste adb logcat lines or screenshots if available.
+    validations:
+      required: true
